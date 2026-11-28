@@ -2462,5 +2462,77 @@
         "url": "https://www.fultonschools.org/calendar01"
       }
     ]
+  },
+  {
+    "slug": "christmas-train-rides-near-alpharetta-ga-2026",
+    "title": "Christmas Train Rides Near Alpharetta, GA (2026): Polar Express, Santa Trains & Prices",
+    "seoTitle": "Christmas Train Rides Near Alpharetta, GA (2026): Polar Express & Santa",
+    "h1": "Christmas Train Rides Near Alpharetta, GA (2026): Polar Express, Santa Trains and Prices",
+    "description": "The best Christmas and Polar Express train rides near Alpharetta for 2026: Southeastern Railway Museum, Stone Mountain, Blue Ridge Holiday Express, Summerville Santa Special, North Pole Limited and Bryson City, with dates and prices.",
+    "category": "Events",
+    "published": "2026-11-28",
+    "updated": "2026-11-28",
+    "readMins": 6,
+    "coverPrompt": "Photorealistic wide 16:9 vintage passenger train decorated with warm string lights and evergreen garland stopped at a small mountain depot at dusk, light snow dusting the platform, glowing train windows, pine trees and soft blue twilight, warm charcoal and gold tones, editorial magazine style, no text, no logos, no readable signs, no recognizable real people",
+    "faq": [
+      {
+        "q": "What is the closest Christmas train ride to Alpharetta?",
+        "a": "The Southeastern Railway Museum in Duluth is the closest. Its Festival of Trees runs through Jan. 3, 2027, Thursday to Sunday from 10 a.m. to 5 p.m., and admission ($19 adults, $13 kids 2-12) includes a train ride."
+      },
+      {
+        "q": "Is there a Polar Express train ride near Atlanta?",
+        "a": "The Great Smoky Mountains Railroad runs THE POLAR EXPRESS Train Ride from Bryson City, N.C., Nov. 6, 2026 to Jan. 3, 2027. Coach seats start at $50.85 for adults and $33.52 for kids 2-12, and peak dates cost more."
+      },
+      {
+        "q": "How much is the Blue Ridge Scenic Railway Holiday Express?",
+        "a": "For 2026, tickets are listed at $56.99 for adults and $46.99 for children 2-12, with kids under 2 free on a lap. The 1-hour rides run Nov. 27 to Dec. 24 and sell out quickly."
+      },
+      {
+        "q": "When does the Summerville Santa Special run in 2026?",
+        "a": "Nov. 28-29, Dec. 5-6 and Dec. 12-13, 2026, from the Summerville Depot. Saturday rides leave at 10 a.m., noon, 2, 4 and 6 p.m. and Sunday rides at noon, 2, 4 and 6 p.m. Seats are $24 for ages 2 and up."
+      },
+      {
+        "q": "Is the train ride included with Stone Mountain Christmas tickets?",
+        "a": "Yes. The Scenic Railroad is one of the attractions included in Stone Mountain Christmas admission, which runs on weekends and holidays from Nov. 7, 2026 to Jan. 3, 2027."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Mommy Poppins: Polar Express Train Rides and Christmas Trains Near Atlanta (2026)",
+        "url": "https://mommypoppins.com/atlanta-kids/winter-activities/7-holiday-and-polar-express-train-rides-near-atlanta"
+      },
+      {
+        "name": "Southeastern Railway Museum: Plan Your Visit",
+        "url": "https://www.train-museum.org/plan-your-visit/"
+      },
+      {
+        "name": "Southeastern Railway Museum: Festival of Trees",
+        "url": "https://www.train-museum.org/event/festival-of-100-trees-early-registration/"
+      },
+      {
+        "name": "Stone Mountain Park: Stone Mountain Christmas",
+        "url": "https://stonemountainpark.com/activity/events/stone-mountain-christmas/"
+      },
+      {
+        "name": "Blue Ridge Scenic Railway: Holiday Special Rides",
+        "url": "https://brscenic.com/holiday-special-rides/"
+      },
+      {
+        "name": "Tennessee Valley Railroad Museum: Summerville Santa Special",
+        "url": "https://www.tvrail.com/train-rides/summerville-santa-special/"
+      },
+      {
+        "name": "Tennessee Valley Railroad Museum: North Pole Limited",
+        "url": "https://www.tvrail.com/train-rides/north-pole-limited/"
+      },
+      {
+        "name": "Tennessee Valley Railroad Museum: Santa's Hiwassee Holiday",
+        "url": "https://www.tvrail.com/train-rides/hiwassee-holiday-train/"
+      },
+      {
+        "name": "Great Smoky Mountains Railroad: The Polar Express",
+        "url": "https://gsmr.com/the-polar-express/"
+      }
+    ]
   }
 ]
