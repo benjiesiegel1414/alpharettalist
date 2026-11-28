@@ -253,8 +253,8 @@ ${tabbar(urlPath)}
 
 const crumbsHTML = (items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map((it, i) => (i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(it[0])}</span>`)).join("")}</nav>`;
 const crumbsLD = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it[0], item: SITE + it[1] })) });
-const pageHead = (crumbs, h1, sub, extra = "") => `
-<section class="page-head"><svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+const pageHead = (crumbs, h1, sub, extra = "", img = "") => `
+<section class="page-head${img ? " has-img" : ""}"${img ? ` style="background-image:url(${img})"` : ""}><svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
   <div class="wrap">${crumbsHTML(crumbs)}<h1>${h1}</h1>${sub ? `<p>${sub}</p>` : ""}${extra}</div>
 </section>`;
 
@@ -262,6 +262,8 @@ const pageHead = (crumbs, h1, sub, extra = "") => `
 const areaName = (a) => String(a || "").replace(/^nearby - /i, "").replace(/ \(nearby\)$/i, "").trim();
 const AREA_COUNTS = {}; places.forEach(p => { const a = areaName(p.area); if (a) AREA_COUNTS[a] = (AREA_COUNTS[a] || 0) + 1; });
 const areaUrl = (a) => { const n = areaName(a); if (!n) return ""; if (n === "Avalon") return "/avalon/"; if (n === "Halcyon") return "/halcyon/"; return AREA_COUNTS[n] >= 3 ? `/areas/${slugify(n)}/` : ""; };
+// Header photo for an area page: src/covers/area-<slug>.jpg (Gemini images, softened)
+const areaImg = (a) => { const n = areaName(a); const f = `area-${slugify(n)}`; return n && fs.existsSync(path.join(SRC, "covers", f + ".jpg")) ? `/assets/covers/${f}.jpg` : ""; };
 const areaLink = (a, fallback = "Alpharetta") => { const u = areaUrl(a); const label = esc(a || fallback); return u ? `<a class="area-link" href="${u}">${label}</a>` : label; };
 const listingCard = (p) => `
 <article class="listing${p.sponsored ? " sponsored" : ""}${p.premium ? " premium" : ""}" data-cat="${p.cat}" data-search="${esc((p.name + " " + p.type + " " + (p.cuisine || "") + " " + p.desc + " " + (p.area || "") + " " + catLabel(p.cat)).toLowerCase())}">
@@ -420,12 +422,12 @@ function listDataBlock(list, h1) {
   </section>`;
 }
 // ---------- Directory (all) ----------
-function directoryPage({ urlPath, crumbs, h1, sub, title, description, list, showFilters = true, intro = "" }) {
+function directoryPage({ urlPath, crumbs, h1, sub, title, description, list, showFilters = true, intro = "", heroImg = "" }) {
   list = [...list.filter(p => p.premium), ...list.filter(p => !p.premium)];
   const cats = CATS.filter(c => list.some(p => p.cat === c.id));
   const heroExtra = showFilters ? `<div class="search page-search"><label for="dir-q" style="flex:1;display:flex"><span class="sr">Search the directory</span><input id="dir-q" type="search" placeholder="Search by name, cuisine or type"></label><span class="page-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></div>
   <div class="head-stats"><span><b>${list.length}</b> places</span>${cats.length > 1 ? `<span><b>${cats.length}</b> categories</span>` : ""}<span>Free to list</span></div>` : "";
-  const body = pageHead(crumbs, h1, sub, heroExtra) + `<div class="wrap">${sponsor()}</div>
+  const body = pageHead(crumbs, h1, sub, heroExtra, heroImg) + `<div class="wrap">${sponsor()}</div>
 <section class="wrap dir-body">
   ${intro}
   ${showFilters && cats.length > 1 ? `<div class="dir-tools">
@@ -759,7 +761,7 @@ for (const p of places) {
     const where = AREA_TEXT[key] ? AREA_TEXT[key].replace(/^(in|on|at|along) /, "") : `the ${n} area`;
     const cats = [...new Set(list.map(p => catLabel(p.cat).toLowerCase()))].slice(0, 5);
     const intro = listIntro(`<p>${list.length} places ${AREA_TEXT[key] ? AREA_TEXT[key] : "in " + esc(n)}, from ${cats.join(", ").replace(/, ([^,]*)$/, " and $1")}. Every listing has an address and, where available, hours and a phone number.</p>${AREA_GUIDE[key] ? `<p>${AREA_GUIDE[key]}</p>` : ""}<p>Other parts of town: ${names.filter(x => x !== n).slice(0, 8).map(x => `<a href="/areas/${slugify(x)}/">${esc(x)}</a>`).concat(['<a href="/avalon/">Avalon</a>', '<a href="/halcyon/">Halcyon</a>']).join(" &middot; ")}.</p>`);
-    directoryPage({ urlPath: `/areas/${slugify(n)}/`, crumbs: [["Home", "/"], ["Areas", "/areas/"], [n, `/areas/${slugify(n)}/`]],
+    directoryPage({ heroImg: areaImg(n), urlPath: `/areas/${slugify(n)}/`, crumbs: [["Home", "/"], ["Areas", "/areas/"], [n, `/areas/${slugify(n)}/`]],
       h1: `${n}, Alpharetta: restaurants, shops and services`, sub: `Everything we list ${where.length < 90 ? "in " + n : "in this part of Alpharetta"}, with hours and phone numbers.`,
       title: `${n} Alpharetta, GA: ${list.length} Restaurants, Shops & Services (${new Date(BUILD_DATE).getFullYear()})`,
       description: `${list.length} places in ${n}, Alpharetta, GA: restaurants, shops, services and things to do, with addresses, hours and phone numbers.`,
@@ -767,7 +769,7 @@ for (const p of places) {
   }
   const crumbs = [["Home", "/"], ["Areas", "/areas/"]];
   const all = [["Avalon", "/avalon/", AREA_COUNTS["Avalon"]], ["Halcyon", "/halcyon/", AREA_COUNTS["Halcyon"]], ...names.map(n => [n, `/areas/${slugify(n)}/`, AREA_COUNTS[n]])];
-  const body = pageHead(crumbs, "Alpharetta by area", "Browse restaurants, shops and services by neighborhood and corridor.") + `<section class="wrap" style="padding:36px 0 50px"><div class="cats">${all.map(([n, u, c]) => `<a class="cat" href="${u}"><svg viewBox="0 0 64 64"><use href="#logo"/></svg><div><strong>${esc(n)}</strong><span>${c || ""} places</span></div></a>`).join("")}</div></section>`;
+  const body = pageHead(crumbs, "Alpharetta by area", "Browse restaurants, shops and services by neighborhood and corridor.", "", areaImg("Downtown Alpharetta")) + `<section class="wrap" style="padding:36px 0 50px"><div class="area-tiles">${all.map(([n, u, c]) => `<a class="area-tile" href="${u}">${areaImg(n) ? `<img src="${areaImg(n)}" alt="" loading="lazy" width="800" height="450">` : ""}<div><strong>${esc(n)}</strong><span>${c || ""} places</span></div></a>`).join("")}</div></section>`;
   add("/areas/", layout({ title: "Alpharetta, GA Neighborhoods and Areas: Browse by Part of Town", description: "Browse Alpharetta, GA restaurants, shops and services by area: Avalon, Downtown Alpharetta, Windward, North Point, Halcyon, Crabapple and more.", urlPath: "/areas/", body, jsonld: [crumbsLD(crumbs)] }), "0.7");
 }
 
@@ -791,7 +793,7 @@ for (const [key, d] of Object.entries(DISTRICTS)) {
     const others = all.filter(x => x !== pg);
     const listings = (pg.listings || []).map(s => places.find(p => p.slug === s)).filter(Boolean);
     const glance = `<div class="pl-card"><h2>${esc(d.name)} at a glance</h2><dl>${d.glance.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl><p style="font-size:13px;margin:12px 0 0;color:var(--muted)">Details checked ${fmtDate(d.checked)}.</p></div>`;
-    const body = pageHead(crumbs, esc(pg.h1), esc(pg.sub || ""), subnav) + `
+    const body = pageHead(crumbs, esc(pg.h1), esc(pg.sub || ""), subnav, areaImg(d.name)) + `
 <div class="wrap body-grid">
   <article class="prose">
     ${content}
