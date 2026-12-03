@@ -2874,5 +2874,81 @@
         "url": "https://www.train-museum.org/plan-your-visit/"
       }
     ]
+  },
+  {
+    "slug": "christmas-concerts-near-alpharetta-ga-2026",
+    "title": "Christmas Concerts Near Alpharetta, GA (2026): Holiday Pops, Messiah & More",
+    "seoTitle": "Christmas Concerts Near Alpharetta, GA (2026)",
+    "h1": "Christmas Concerts Near Alpharetta, GA (2026): Holiday Pops, Messiah and More",
+    "description": "Christmas concerts near Alpharetta in 2026: free Alpharetta Symphony on the Alpha Loop, Johns Creek Symphony Holiday Pops, Messiah in Milton, Roswell shows, the ASO and TSO, with dates, times and prices.",
+    "category": "Events",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "readMins": 6,
+    "coverPrompt": "Photorealistic wide 16:9 interior of a candlelit church sanctuary during a Christmas concert, a choir in robes and a small string orchestra seen from the back of the audience at a distance, garlands, poinsettias and warm string lights, audience silhouettes from behind, warm charcoal and gold tones, editorial magazine style, no text, no logos, no readable signs, no recognizable real people",
+    "faq": [
+      {
+        "q": "Are there free Christmas concerts in Alpharetta?",
+        "a": "Yes. Lights on the Loop's opening night on Friday, Dec. 4, 2026, has a free music showcase from 5:30 to 8:30 p.m. with the Alpharetta Symphony and Alpharetta City Band on the Alpha Loop behind 2500 Northwinds Parkway. Nearby, Roswell United Methodist's Christmas Festival Concert is free and listed for Dec. 11 at 7:30 p.m. and Dec. 13 at 3 p.m."
+      },
+      {
+        "q": "When is the Johns Creek Symphony Holiday Pops concert in 2026?",
+        "a": "Holiday Pops is Saturday, Dec. 5, 2026, at 4:30 p.m. at Innovation Academy in Alpharetta, timed to the Alpharetta Christmas Market. Tickets are sold through tix.com from the orchestra's website."
+      },
+      {
+        "q": "Where can I hear Handel's Messiah near Alpharetta?",
+        "a": "St. Aidan's Episcopal Church at 13560 Cogburn Road in Milton performs Handel's Messiah on Sunday, Dec. 6, 2026, at 6 p.m., doors at 5:30 p.m., with free parking. The Atlanta Symphony Orchestra also performs Messiah (Part I) at Atlanta Symphony Hall on Dec. 17."
+      },
+      {
+        "q": "When is Trans-Siberian Orchestra at Gas South Arena in 2026?",
+        "a": "Trans-Siberian Orchestra plays Gas South Arena in Duluth on Sunday, Dec. 13, 2026, with shows at 3 p.m. and 7:30 p.m. as part of its 30th-anniversary Ghosts of Christmas Eve tour."
+      },
+      {
+        "q": "What holiday concerts are at the Roswell Cultural Arts Center in 2026?",
+        "a": "The Roswell Cultural Arts Center lists the Sail On Christmas Concert on Dec. 6 at 4 p.m. (from $39.75), Atlanta Vocal Project's Ringin' in the Holidays on Dec. 19 at 2 and 7 p.m. ($27.50 to $38.25) and Joe Gransden's Have Yourself a Jazzy Little Christmas on Dec. 20 at 4 p.m. (from $61.50)."
+      }
+    ],
+    "sources": [
+      {
+        "name": "North Atlanta Star: North Atlanta events Dec. 4-6, 2026",
+        "url": "https://northatlantastar.com/north-atlanta-weekend-december-4-6/"
+      },
+      {
+        "name": "Downtown Alpharetta: Christmas in Downtown Alpharetta 2026",
+        "url": "https://downtownalpharettageorgia.com/christmas-in-downtown-alpharetta-2026/"
+      },
+      {
+        "name": "Awesome Alpharetta: Lights on the Loop 2026",
+        "url": "https://www.awesomealpharetta.com/lights-on-the-loop-2026"
+      },
+      {
+        "name": "Johns Creek Symphony Orchestra: Holiday Pops",
+        "url": "https://www.johnscreeksymphony.org/holiday"
+      },
+      {
+        "name": "Eventbrite: St. Aidan's presents Handel's Messiah",
+        "url": "https://www.eventbrite.com/e/st-aidans-presents-handels-messiah-tickets-2004042130961"
+      },
+      {
+        "name": "Roswell Cultural Arts Center tickets",
+        "url": "https://roswellcac.showare.com/"
+      },
+      {
+        "name": "Atlanta Parent: Christmas Festival Concert (Roswell UMC)",
+        "url": "https://www.atlantaparent.com/event/christmas-festival-concert/2026-12-11/"
+      },
+      {
+        "name": "Atlanta Symphony Orchestra: Christmas with the ASO",
+        "url": "https://www.aso.org/events/detail/christmas-with-the-aso-5"
+      },
+      {
+        "name": "Atlanta Symphony Orchestra: 2026/27 holiday concerts",
+        "url": "https://www.aso.org/news/detail/202627-season-holiday-concerts-with-the-aso"
+      },
+      {
+        "name": "Consequence: Trans-Siberian Orchestra 2026 winter tour",
+        "url": "https://concerts.consequence.net/articles/trans-siberian-orchestra-winter-2026-tour"
+      }
+    ]
   }
 ]
