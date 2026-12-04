@@ -2950,5 +2950,69 @@
         "url": "https://concerts.consequence.net/articles/trans-siberian-orchestra-winter-2026-tour"
       }
     ]
+  },
+  {
+    "slug": "christmas-eve-services-alpharetta-ga-2026",
+    "title": "Christmas Eve Services in Alpharetta, GA (2026): Candlelight Service Times",
+    "seoTitle": "Christmas Eve Services in Alpharetta, GA (2026)",
+    "h1": "Christmas Eve Services in Alpharetta, GA (2026): Candlelight Service Times",
+    "description": "Christmas Eve services in Alpharetta for 2026: candlelight times at Alpharetta Presbyterian, Alpharetta Methodist, Christ Fellowship, Johns Creek Baptist and Stonecreek, plus North Point's Christmas on the Lawn (no Dec. 24 services).",
+    "category": "Events",
+    "published": "2026-12-04",
+    "updated": "2026-12-04",
+    "readMins": 6,
+    "coverPrompt": "Photorealistic wide 16:9 view of a small historic brick church at dusk on Christmas Eve, warm glowing windows, wreaths on the doors, a softly lit Christmas tree out front, families seen from behind walking up the path holding small candles, light frost on the lawn, warm charcoal and gold tones, editorial magazine style, no text, no logos, no readable signs, no recognizable real people",
+    "faq": [
+      {
+        "q": "Is North Point Community Church having Christmas Eve services in 2026?",
+        "a": "No. North Point says there will be no Christmas Eve services on Dec. 24, 2026. Its Christmas service is Christmas on the Lawn, an outdoor celebration on Dec. 21, 22 and 23 at 6:30 p.m. at 4350 North Point Parkway. No registration is required; bring a chair."
+      },
+      {
+        "q": "What time are Christmas Eve services at Alpharetta Presbyterian Church?",
+        "a": "Alpharetta Presbyterian Church, 180 Academy Street, holds a Children's Christmas Eve Service at 3 p.m., Candlelight and Carols at 5 and 7 p.m. (the 5 p.m. service is livestreamed) and Candlelight Communion at 11 p.m. on Thursday, Dec. 24, 2026."
+      },
+      {
+        "q": "What time are Christmas Eve services at Alpharetta Methodist Church?",
+        "a": "Alpharetta Methodist, 69 North Main Street, lists a Christmas Eve-Eve candlelight communion service on Dec. 23 at 7 p.m., then a family service at 2 p.m., contemporary and traditional services at 4 p.m. and a traditional service at 6 p.m. on Dec. 24. No reservations are needed."
+      },
+      {
+        "q": "Which Alpharetta churches offer childcare on Christmas Eve?",
+        "a": "Alpharetta Methodist offers nursery at every service except 6 p.m. on Dec. 24, Alpharetta Presbyterian offers nursery at its 5 and 7 p.m. services, Christ Fellowship offers childcare for ages 1 through 4, and Stonecreek in Milton covers birth through kindergarten. Johns Creek Baptist's 4 p.m. service has no childcare."
+      },
+      {
+        "q": "Do I need tickets for Christmas Eve services in Alpharetta?",
+        "a": "No. All of the services in this guide are free and none requires tickets. Stonecreek offers an optional RSVP to help it plan, and North Point's Christmas on the Lawn needs no registration."
+      }
+    ],
+    "sources": [
+      {
+        "name": "North Point Community Church: Christmas on the Lawn",
+        "url": "https://northpoint.org/tree"
+      },
+      {
+        "name": "Alpharetta Presbyterian Church: Calendar Highlights",
+        "url": "https://alpharettapres.com/calendar/"
+      },
+      {
+        "name": "Alpharetta Methodist Church: Christmas Worship",
+        "url": "https://amchurch.com/christmas/"
+      },
+      {
+        "name": "Christ Fellowship Church: Christmas Eve Services",
+        "url": "https://christfellowshipga.org/christmaseve"
+      },
+      {
+        "name": "Johns Creek Baptist Church: Christmas Eve Service",
+        "url": "https://jcbc.org/event/christmas-eve-service/"
+      },
+      {
+        "name": "Stonecreek Church: Christmas Eve",
+        "url": "https://stonecreek.church/christmas/"
+      },
+      {
+        "name": "St. Thomas Aquinas: Mass Times",
+        "url": "https://sta.org/mass-times"
+      }
+    ]
   }
 ]
