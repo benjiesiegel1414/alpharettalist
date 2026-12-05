@@ -3014,5 +3014,81 @@
         "url": "https://sta.org/mass-times"
       }
     ]
+  },
+  {
+    "slug": "christmas-tree-recycling-alpharetta-ga-2026",
+    "title": "Christmas Tree Recycling in Alpharetta, GA (2026-27): Curbside Pickup + Chipper Drop-Offs",
+    "seoTitle": "Christmas Tree Recycling in Alpharetta, GA (2026-27)",
+    "h1": "Christmas Tree Recycling in Alpharetta, GA (2026-27): Curbside Pickup + Chipper Drop-Offs",
+    "description": "How to recycle your Christmas tree in Alpharetta for 2026-27: free curbside pickup booked 72 hours ahead with Republic Services, holiday trash dates, Bring One for the Chipper 2027 and confirmed drop-offs in Roswell, Forsyth and Cobb.",
+    "category": "Events",
+    "published": "2026-12-05",
+    "updated": "2026-12-05",
+    "readMins": 5,
+    "coverPrompt": "Photorealistic wide 16:9 scene of a bare live Christmas tree lying at the curb of a tree-lined suburban Georgia street on a crisp sunny January morning, a pile of fresh wood-chip mulch and a few pine branches nearby, soft winter light, warm charcoal and gold tones, editorial magazine style, no text, no logos, no readable signs, no recognizable real people",
+    "faq": [
+      {
+        "q": "Does Alpharetta pick up Christmas trees at the curb?",
+        "a": "Yes. Christmas trees are on the City of Alpharetta's list of accepted bulk waste items, and pickup is included in city trash service. You must book it at least 72 hours ahead with the city's Bulky Waste Pickup Form or by calling Republic Services at 678-407-6216."
+      },
+      {
+        "q": "How many bulk items will Republic Services take in Alpharetta?",
+        "a": "Up to two bulk items a week weighing less than 100 pounds in total. Republic Services charges a fee for anything over 100 pounds."
+      },
+      {
+        "q": "Is trash pickup delayed in Alpharetta for Christmas and New Year's 2026?",
+        "a": "Only for Friday routes. Christmas and New Year's Day both fall on a Friday, so Friday pickup moves to Saturday, Dec. 26, and Saturday, Jan. 2. Monday through Thursday routes don't change."
+      },
+      {
+        "q": "When is Bring One for the Chipper 2027 in Alpharetta?",
+        "a": "No public Alpharetta drop-off site or hours had been announced as of Dec. 5, 2026. The Rotary Club of Alpharetta, which hosted last season's drop-off at the Home Depot on Windward Parkway, lists a Chipper volunteer shift on Saturday, Jan. 9, 2027."
+      },
+      {
+        "q": "Where can I drop off a Christmas tree near Alpharetta?",
+        "a": "Keep Roswell Beautiful takes trees on Saturday, Jan. 9, 2027 at the Home Depot stores at 870 Woodstock Rd. and 1580 Holcomb Bridge Rd. Forsyth County runs drop-offs Dec. 26 to Jan. 30, and Cobb County takes trees at nine Home Depot stores Dec. 25 to Jan. 10, 10 a.m. to 5 p.m."
+      },
+      {
+        "q": "Can I recycle a flocked or artificial Christmas tree?",
+        "a": "No. Chipper sites take bare live trees only, and Cobb County notes flocked trees are toxic to wildlife. For a large artificial tree, call Republic Services at 678-407-6216 to ask about bulk pickup."
+      }
+    ],
+    "sources": [
+      {
+        "name": "City of Alpharetta: Bulky Waste Pickup",
+        "url": "https://www.alpharetta.ga.us/bulky-waste-pickup"
+      },
+      {
+        "name": "City of Alpharetta: Service Schedule and Rates",
+        "url": "https://www.alpharetta.ga.us/service-schedule-rates"
+      },
+      {
+        "name": "City of Alpharetta: Yard Waste",
+        "url": "https://www.alpharetta.ga.us/yard-waste"
+      },
+      {
+        "name": "Keep Georgia Beautiful Foundation: Bring One for the Chipper",
+        "url": "https://www.kgbf.org/bring-one-for-the-chipper"
+      },
+      {
+        "name": "Rotary Club of Alpharetta: Events",
+        "url": "https://events.alpharettarotary.com/"
+      },
+      {
+        "name": "Keep Roswell Beautiful: Bring One for the Chipper",
+        "url": "https://www.keeproswellbeautiful.org/bring-one-for-the-chipper/"
+      },
+      {
+        "name": "Keep Forsyth County Beautiful: Bring One for the Chipper",
+        "url": "https://www.keepforsythcountybeautiful.org/events/bring-one-for-the-chipper-christmas-tree-recycling-3"
+      },
+      {
+        "name": "Cobb County: Bring One for the Chipper 2027",
+        "url": "https://www.cobbcounty.gov/events/2026-12-25bring-one-chipper-2027"
+      },
+      {
+        "name": "Alpharetta Now: Christmas tree recycling in Alpharetta 2026-27",
+        "url": "https://alpharettanow.com/christmas-tree-recycling/"
+      }
+    ]
   }
 ]
