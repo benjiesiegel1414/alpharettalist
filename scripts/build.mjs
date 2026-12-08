@@ -94,6 +94,7 @@ for (const r of sheetFeatured) {
   const fromLink = (String(r.existing_listing || "").match(/\/places\/([a-z0-9-]+)/) || [])[1];
   let p = places.find(x => x.slug === fromLink) || places.find(x => x.slug === slugify(name));
   if (!p) { p = { slug: slugify(name), name, schema: "LocalBusiness" }; places.push(p); }
+  const prevLogo = p.logo || "", prevPhotos = p.photos || [];
   const about = paras(r.description);
   Object.assign(p, {
     name, cat: r.category ? catOf(r.category) : p.cat || "services", type: r.subcategory || p.type || "Local business",
@@ -102,6 +103,7 @@ for (const r of sheetFeatured) {
     premium: true, deals: r.deals || "", booking: r.booking_url || "", facebook: r.facebook || "", instagram: r.instagram || "",
     mentions: String(r.mention_in || "").split(/\s*,\s*/).filter(Boolean), checked: BUILD_DATE, logo: "", photos: []
   });
+  const keepLogo = prevLogo, keepPhotos = prevPhotos;
   // Photos uploaded through the setup page live in Google Drive; cache them in src/premium/ so they're committed once.
   fs.mkdirSync(PREMIUM_DIR, { recursive: true });
   const grab = async (id) => {
@@ -119,6 +121,8 @@ for (const r of sheetFeatured) {
   };
   if (r.logo_id) p.logo = await grab(r.logo_id.trim());
   for (const id of String(r.photo_ids || "").split(",").map(x => x.trim()).filter(Boolean).slice(0, 10)) { const u = await grab(id); if (u) p.photos.push(u); }
+  if (!p.logo) p.logo = keepLogo;
+  if (!p.photos.length) p.photos = keepPhotos;
 }
 const sheetEvents = await sheet(process.env.SHEET_EVENTS_CSV || SHEET_BASE + "1094187146");
 for (const r of sheetEvents) {
@@ -320,7 +324,7 @@ ${events.length ? `<section class="m-sec" id="events"><div class="wrap"><div cla
 </div></section>
 
 <section class="m-sec alt" id="featured"><div class="wrap"><div class="m-head"><h2>Featured local businesses</h2><a href="/advertise/#featured-spots">Get Featured</a></div>
-  <div class="m-row">${paid.slice(0, 4).map(p => `<a class="m-fc" href="/places/${p.slug}/"><span class="bd">Featured</span><strong>${esc(p.name)}</strong><span>${esc(p.type)} &middot; ${esc(p.area || "Alpharetta")}</span></a>`).join("")}${Array.from({ length: Math.max(0, 4 - paid.length) }, () => `<a class="m-fc you" href="/advertise/#featured-spots"><span class="bd">Open spot</span><strong>Your business here</strong><span>Top of your category, with photos.</span><em>$19/month</em></a>`).join("")}</div>
+  <div class="m-row">${paid.slice(0, 4).map(p => `<a class="m-fc paid" href="/places/${p.slug}/">${p.photos && p.photos[0] ? `<img src="${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">` : ""}<span class="bd">&#9733; Featured customer</span><strong>${esc(p.name)}</strong><span>${esc(p.type)} &middot; ${esc(p.area || "Alpharetta")}</span></a>`).join("")}${Array.from({ length: Math.max(0, 4 - paid.length) }, () => `<a class="m-fc you" href="/advertise/#featured-spots"><span class="bd">Open spot</span><strong>Your business here</strong><span>Top of your category, with photos.</span><em>$19/month</em></a>`).join("")}</div>
 </div></section>
 
 <section class="m-sec" id="news"><div class="wrap"><div class="m-head"><h2>Latest from Alpharetta</h2><a href="/blog/">All news and guides</a></div>
@@ -646,11 +650,12 @@ for (const p of places) {
   const lead = nameHasCity ? `${p.name} in ${city}, GA` : `${p.name} ${city}, GA`;
   const title = p.title || ((p.hours || p.phone) && p.cat !== "coming-soon" ? `${lead}: ${extras.join(", ").replace(/, ([^,]*)$/, " & $1")}` : `${p.name}, ${city} GA: ${p.type}${p.cat === "restaurants" && street ? ", " + street.split(",")[0] : ""}`);
   const body = `
-<section class="pl-head"><div class="wrap">
+<section class="pl-head${p.premium ? " is-featured" : ""}"><div class="wrap">
   ${crumbsHTML(crumbs)}
   <div class="pl-title">${p.premium && p.logo ? `<img class="pl-logo" src="${p.logo}" alt="${esc(p.name)} logo" width="88" height="88">` : ""}<div><span class="pill ver" style="background:rgba(255,255,255,.14);color:#fff">${esc(catLabel(p.cat))}</span>${p.premium ? ' <span class="pill feat">Featured</span>' : ""}<h1>${esc(p.name)}</h1><p>${esc(p.type)}${p.area ? " &middot; " + areaLink(p.area) : ""}</p></div></div>
   ${actions}
 </div></section>
+${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" aria-hidden="true">&#9733;</span><div><strong>Featured customer</strong><span>${esc(p.name)} is a Featured partner of Alpharetta List, a local business we're proud to support.</span></div></div></div>` : ""}
 <div class="wrap">${sponsor()}</div>
 <div class="wrap pl-grid">
   <article class="pl-main">
