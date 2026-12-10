@@ -548,3 +548,4 @@ button[disabled]{opacity:.6;cursor:progress}
 .lb-next{right:18px;top:50%;transform:translateY(-50%)}
 .lb-x{top:18px;right:18px;width:44px!important;height:44px!important;font-size:28px!important}
 @media (max-width:600px){.lb-prev,.lb-next{top:auto;bottom:22px;transform:none}.lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}.lb img{max-height:70vh}}
+.biz-form .opt{font-weight:400;color:#8a7f70;font-size:.85em}

@@ -111,7 +111,7 @@ function contentProblems_(p, minWords, maxWords) {
   if (name.length < 2 || name.length > 80) problems.push("business name missing or too long");
   if (!p.address || !/\bGA\b|Georgia/i.test(p.address)) problems.push("address is not in Georgia");
   else if (!inServiceArea_(zip)) problems.push("ZIP " + (zip || "missing") + " is more than about 50 miles from Alpharetta");
-  if (digits.length !== 10) problems.push("phone number is not a 10-digit US number");
+  if (digits.length && digits.length !== 10) problems.push("phone number is not a 10-digit US number");
   if (words < minWords) problems.push("description is under " + minWords + " words");
   if (words > maxWords) problems.push("description is over " + maxWords + " words");
   if ((desc.match(/https?:\/\//g) || []).length > 1) problems.push("description contains links");

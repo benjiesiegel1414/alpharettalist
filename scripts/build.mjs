@@ -850,7 +850,7 @@ const bizCoreFields = (descHint, minWords) => `
   <div class="row"><label>Business name *<input name="business_name" required maxlength="80"></label>
   <label>Category *<select name="category" required><option value="">Choose one</option>${CATS.filter(c => !["coming-soon", "nearby"].includes(c.id)).map(c => `<option value="${c.id}">${c.label}</option>`).join("")}</select></label></div>
   <div class="row"><label>Type of business *<input name="subcategory" required maxlength="60" placeholder="e.g. Sushi restaurant, HVAC, Pediatric dentist"></label>
-  <label>Phone *<input name="phone" type="tel" required placeholder="(770) 555-0123"></label></div>
+  <label>Phone <span class="opt">(optional)</span><input name="phone" type="tel" placeholder="(770) 555-0123"></label></div>
   <label>Street address *<input name="address" required placeholder="123 Main St, Alpharetta, GA 30009"><span class="hint">Within about 50 miles of Alpharetta, GA. Include the ZIP code.</span></label>
   <label>Website<input name="website" type="url" placeholder="https://"></label>
   ${hoursInputs()}
