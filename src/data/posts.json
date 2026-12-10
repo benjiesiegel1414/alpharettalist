@@ -3414,5 +3414,77 @@
         "url": "https://www.awesomealpharetta.com/lights-on-the-loop-2026/"
       }
     ]
+  },
+  {
+    "slug": "things-to-do-alpharetta-christmas-weekend-dec-25-27-2026",
+    "title": "Things to Do in Alpharetta on Christmas Weekend (Dec. 25-27, 2026): Christmas Day Skating, Movies, Lights & Comedy",
+    "seoTitle": "Things to Do in Alpharetta Christmas Weekend (Dec. 25-27, 2026)",
+    "h1": "Things to Do in Alpharetta on Christmas Weekend (Dec. 25-27, 2026): Christmas Day Skating, Movies, Lights and Comedy",
+    "description": "What's open and happening in Alpharetta on Christmas Day and the Dec. 25-27, 2026 weekend: Avalon on Ice holiday hours, Christmas Day movies at Regal Avalon, free Lights on the Loop, the Merry Maze and Michael Blackson at Helium, with times and prices.",
+    "category": "Events",
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "readMins": 6,
+    "coverPrompt": "Photorealistic wide 16:9 cozy Christmas evening scene of an outdoor holiday ice skating rink in a small-town plaza, families skating seen from behind in winter coats and scarves, warm white and gold string lights overhead, a tall decorated Christmas tree glowing in the background, light snow-dusted rooftops, bokeh lights, warm charcoal and gold tones, editorial magazine style, no text, no logos, no readable signs, no recognizable real people",
+    "faq": [
+      {
+        "q": "What is there to do in Alpharetta on Christmas Day 2026?",
+        "a": "Christmas Day is Friday, Dec. 25, 2026. Avalon on Ice runs holiday hours of 10 a.m. to 10 p.m. (call Avalon Concierge at 770-765-1000 to confirm Christmas Day), Regal Avalon has Christmas Day movies on its pre-order schedule, and Lights on the Loop on the Alpha Loop is free from 5:30 to 11 p.m. Malls and most stores are closed."
+      },
+      {
+        "q": "Is Avalon on Ice open on Christmas Day?",
+        "a": "Avalon on Ice runs extended holiday hours of 10 a.m. to 10 p.m. daily from Dec. 20 through Jan. 3, but Avalon's page doesn't single out Christmas Day, so call Avalon Concierge at 770-765-1000 before you go. Tickets are $18, or $14 for kids 12 and under, skates included."
+      },
+      {
+        "q": "Is the movie theater at Avalon open on Christmas Day?",
+        "a": "Yes. Regal Avalon at 3950 1st St. lists Friday, Dec. 25 on its pre-order schedule, with titles including Jumanji: Open World, The Angry Birds Movie 3, Avengers: Doomsday and Werwulf."
+      },
+      {
+        "q": "Is Lights on the Loop open on Christmas?",
+        "a": "Yes. Lights on the Loop is open nightly from 5:30 to 11 p.m. through Jan. 4, 2027, including Christmas. It's free, with free parking at 2500 and 2520 Northwinds Parkway."
+      },
+      {
+        "q": "Is the Merry Maze at North Point Mall open the weekend after Christmas?",
+        "a": "Yes. Once Upon A Merry Maze is open Saturday, Dec. 26 from 11 a.m. to 6 p.m. and Sunday, Dec. 27 from noon to 4 p.m., and runs weekends through Jan. 3, 2027. North Point Mall is closed on Christmas Day, so don't count on the maze that day."
+      },
+      {
+        "q": "Who is performing at Helium Comedy Club in Alpharetta after Christmas?",
+        "a": "Michael Blackson headlines Helium Comedy Club, 3070 Windward Plaza, on Saturday, Dec. 26 at 7 and 9:30 p.m. and Sunday, Dec. 27 at 7 p.m. It's an 18+ venue with a two-item minimum in the showroom."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Awesome Alpharetta: Events calendar, Dec. 25, 2026",
+        "url": "https://www.awesomealpharetta.com/event/?tribe-bar-date=2026-12-25"
+      },
+      {
+        "name": "Awesome Alpharetta: Events calendar, Dec. 26, 2026",
+        "url": "https://www.awesomealpharetta.com/event/?tribe-bar-date=2026-12-26"
+      },
+      {
+        "name": "Awesome Alpharetta: Events calendar, Dec. 27, 2026",
+        "url": "https://www.awesomealpharetta.com/event/?tribe-bar-date=2026-12-27"
+      },
+      {
+        "name": "Avalon: Avalon on Ice",
+        "url": "https://experienceavalon.com/events/avalon-on-ice/"
+      },
+      {
+        "name": "Awesome Alpharetta: Lights on the Loop 2026",
+        "url": "https://www.awesomealpharetta.com/lights-on-the-loop-2026/"
+      },
+      {
+        "name": "Regal Avalon: Showtimes",
+        "url": "https://www.regmovies.com/theatres/regal-avalon-1694"
+      },
+      {
+        "name": "Once Upon A Maze: Operating Hours",
+        "url": "https://onceuponamaze.com/operating-hours"
+      },
+      {
+        "name": "Helium Comedy Club Atlanta: Events",
+        "url": "https://atlanta.heliumcomedy.com/events"
+      }
+    ]
   }
 ]
