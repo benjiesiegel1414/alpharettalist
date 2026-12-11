@@ -3486,5 +3486,93 @@
         "url": "https://atlanta.heliumcomedy.com/events"
       }
     ]
+  },
+  {
+    "slug": "ice-skating-near-alpharetta-ga-2026",
+    "title": "Ice Skating Near Alpharetta, GA (2026-27): Rinks, Hours & Prices",
+    "seoTitle": "Ice Skating Near Alpharetta, GA (2026-27): Rinks, Hours & Prices",
+    "h1": "Ice Skating Near Alpharetta, GA (2026-27): Every Rink, Hours and Prices",
+    "description": "Where to ice skate near Alpharetta this winter: Avalon on Ice, the new Skate the Plaza at Medley in Johns Creek, Skate City Springs, free Rudolph's Rink and year-round indoor rinks, with dates, hours and prices.",
+    "category": "Things to Do",
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "readMins": 6,
+    "coverPrompt": "Photorealistic wide 16:9 outdoor holiday ice skating rink in an upscale suburban town plaza at blue hour, glistening ice with skate marks in the foreground, strings of warm golden bistro lights overhead, a lit evergreen tree beside the rink, a few small blurred skaters seen from behind as soft silhouettes, glowing storefront windows softly out of focus, warm charcoal and gold tones, editorial magazine style, no text, no logos, no readable signs, no recognizable real people",
+    "faq": [
+      {
+        "q": "Where can I go ice skating near Alpharetta?",
+        "a": "The closest rink is Avalon on Ice in Alpharetta (through Jan. 18, 2027). Nearby options include Skate the Plaza at Medley in Johns Creek (Dec. 8 to Feb. 7), Skate City Springs in Sandy Springs (through Jan. 18), Skate the Street at High Street in Dunwoody and the free Rudolph's Rink in Brookhaven (through Jan. 3)."
+      },
+      {
+        "q": "How much is ice skating at Avalon?",
+        "a": "Avalon on Ice is $18 for general admission and $14 for children 12 and under, with skates included."
+      },
+      {
+        "q": "Is there an ice rink in Johns Creek?",
+        "a": "Yes. Skate the Plaza at Medley, 2140 Medley Blvd., runs Dec. 8, 2026 through Feb. 7, 2027. Tickets are $18 for a 75-minute session with skates included."
+      },
+      {
+        "q": "Is there free ice skating near Alpharetta?",
+        "a": "Rudolph's Rink at Brookhaven Park offers free 45-minute sessions through Jan. 3 with advance registration. It is closed Christmas Eve, Christmas Day and New Year's Day."
+      },
+      {
+        "q": "Is The Cooler in Alpharetta still open?",
+        "a": "No. The Cooler's ice closed on March 31, 2025, and the building became a pickleball club. The closest year-round indoor rinks are Center Ice Arena in Sandy Springs and the Atlanta IceForum in Duluth."
+      },
+      {
+        "q": "Is Avalon on Ice open on Christmas and New Year's?",
+        "a": "Avalon lists hours of 10 a.m. to 10 p.m. every day from Dec. 20 through Jan. 3, including New Year's Eve and New Year's Day. Call Avalon Concierge at 770-765-1000 to confirm holiday hours."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Experience Avalon: Avalon on Ice",
+        "url": "https://experienceavalon.com/events/avalon-on-ice"
+      },
+      {
+        "name": "AJC: Holiday ice skating rinks in Atlanta (2026)",
+        "url": "https://www.ajc.com/accessatl/2026/11/holiday-ice-skating-rinks-in-atlanta-5-places-where-you-can-play-on-skates-during-christmas/"
+      },
+      {
+        "name": "Discover Atlanta: Where to go ice skating in Atlanta",
+        "url": "https://discoveratlanta.com/stories/things-to-do/where-to-go-ice-skating-in-atlanta/"
+      },
+      {
+        "name": "Mommy Poppins: Skate the Plaza at Medley",
+        "url": "https://mommypoppins.com/atlanta-kids/event/events/skate-the-plaza-at-medley-in-johns-creek"
+      },
+      {
+        "name": "City of Sandy Springs: Skate City Springs",
+        "url": "https://www.sandyspringsga.gov/skate"
+      },
+      {
+        "name": "Rough Draft Atlanta: Skate City Springs tickets",
+        "url": "https://roughdraftatlanta.com/2026/11/09/tickets-skate-city-springs/"
+      },
+      {
+        "name": "Discover Atlanta: Skate the Street at High Street",
+        "url": "https://discoveratlanta.com/event/detail/skate-the-street/"
+      },
+      {
+        "name": "Discover Atlanta: Skate the Station",
+        "url": "https://discoveratlanta.com/event/detail/skate-the-station/"
+      },
+      {
+        "name": "It's Georgia: Ice skating in Atlanta",
+        "url": "https://itsgeorgia.com/things-to-do/family-guides/ice-skating-atlanta/"
+      },
+      {
+        "name": "Visit Sandy Springs: Center Ice Arena",
+        "url": "https://www.visitsandysprings.org/directory/center-ice-arena"
+      },
+      {
+        "name": "IceFinder: Atlanta IceForum public skate times",
+        "url": "https://www.ice-finder.com/rinks/georgia/rink/atlanta-iceforum"
+      },
+      {
+        "name": "Fulton County Schools calendar",
+        "url": "https://www.fultonschools.org/calendar01"
+      }
+    ]
   }
 ]
