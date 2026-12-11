@@ -777,6 +777,12 @@ button[disabled]{opacity:.6;cursor:progress}
 .lb-x{top:18px;right:18px;width:44px!important;height:44px!important;font-size:28px!important}
 @media (max-width:600px){.lb-prev,.lb-next{top:auto;bottom:22px;transform:none}.lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}.lb img{max-height:70vh}}
 .biz-form .opt{font-weight:400;color:#8a7f70;font-size:.85em}
+/* Our take box on place pages */
+.pl-take{border-left:4px solid #C9A24A;background:#faf7f0;padding:16px 18px;border-radius:10px}
+.pl-take h3{font-size:16px;margin:14px 0 6px}
+.pl-best{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.best-chip{display:inline-block;background:#fff;border:1px solid #e3d6b4;border-radius:999px;padding:3px 10px;font-size:13px}
+.pl-take-note{font-size:12.5px;color:var(--muted,#6b6b6b);margin-top:10px}
 
 .foot-h{font-size:14px;color:#fff;margin:0 0 14px;font-weight:600;font-family:var(--sans)}
 .h4{font-family:var(--serif);font-weight:500;font-size:22px;margin:2px 0 0;line-height:1.2}

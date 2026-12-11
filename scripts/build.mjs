@@ -86,6 +86,8 @@ for (const r of sheetBiz) {
   places.push({ slug, name, cat: catOf(r.category), type: r.subcategory || r.category || "Local business", schema: "LocalBusiness",
     address: r.address || "", desc: (about[0] || "").split(/(?<=[.!?])\s/)[0].slice(0, 220), about, website: r.website || "", phone: r.phone || "", hours: hoursFromRow(r), selfListed: true, checked: BUILD_DATE });
 }
+// Editorial takes for listings that come from the Businesses sheet.
+{ const TX = json("data/takes-extra.json"); for (const p of places) if (!p.take && TX[p.slug]) Object.assign(p, TX[p.slug]); }
 // Paid Featured listings (from the Featured Public tab): upgrade an existing listing or create a new one.
 const sheetFeatured = await sheet(process.env.SHEET_FEATURED_CSV || SHEET_BASE + "589525057");
 const PREMIUM_DIR = path.join(SRC, "premium");
@@ -659,6 +661,7 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
 <div class="wrap">${sponsor()}</div>
 <div class="wrap pl-grid">
   <article class="pl-main">
+    ${p.take ? (() => { const out = []; const rows = weekHours(p.hours); if (rows) { const fx = hoursFacts(rows); out.push(fx.closed.length ? `Closed ${dayList(fx.closed)}` : "Open seven days a week"); if (fx.late.length) out.push(`Open late (9:30pm or later) on ${dayList(fx.late)}`); if (fx.early.length) out.push(`Opens early on ${dayList(fx.early)}`); } if (p.priceRange) out.push(`Price range: ${esc(p.priceRange)}`); if (p.area) out.push(`Located in ${esc(areaName(p.area))}`); const peers = places.filter(x => x.cat === p.cat && x.slug !== p.slug && (p.cuisine ? x.cuisine === p.cuisine : x.type === p.type)).length; if (peers) out.push(p.cuisine && p.cat === "restaurants" ? `One of ${peers + 1} ${esc(p.cuisine)} spots in our restaurant guide` : `One of ${peers + 1} ${esc(p.type.toLowerCase())} listings in our directory`); return `<section class="pl-section pl-take"><h2>Our take on ${esc(p.name)}</h2><p>${esc(p.take)}</p>${p.bestFor && p.bestFor.length ? `<p class="pl-best"><strong>Best for:</strong> ${p.bestFor.map(b => `<span class="best-chip">${esc(b)}</span>`).join("")}</p>` : ""}${out.length ? `<h3>Key takeaways</h3><ul class="tips">${out.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}<p class="pl-take-note">${p.premium ? "Featured placement is paid; our take is still the Alpharetta List team's own opinion." : "Our take is the Alpharetta List team's independent opinion, based on public information and local knowledge. Businesses don't pay for it."}</p></section>`; })() : ""}
     <section class="pl-section"><h2>About ${esc(p.name)}</h2>
       ${p.status ? `<p class="pl-lede" style="border-left:4px solid #c9a227;padding-left:12px"><strong>Status:</strong> ${esc(p.status)}</p>` : ""}
       ${p.about && p.about.length ? p.about.map((t, i) => `<p${i === 0 ? ' class="pl-lede"' : ""}>${esc(t)}</p>`).join("") : `<p class="pl-lede">${esc(p.desc)}</p>`}
