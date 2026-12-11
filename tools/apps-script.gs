@@ -3,8 +3,8 @@
  * "AlpharettaList Submissions" Google Sheet below).
  *
  * Tabs:
- * - Businesses: free listings from /add-your-business/. Checked by the rules below; clean ones get approved = yes
- *   and go live with the next daily site build. Anything that fails a rule gets approved = review and emails you.
+ * - Businesses: free listings from /add-your-business/. Checked by the rules below; clean ones get approved = hold
+ *   and are switched to yes 7 days after submission (unless they buy Featured first). Anything that fails a rule gets approved = review and emails you.
  * - Featured: paid listing details from /featured/setup/ (after Stripe checkout), with logo and up to 10 photos
  *   saved to a Google Drive folder. Auto-approved (approved = yes) when they came from a real Stripe checkout link,
  *   the checkout ID hasn't been used before and the content passes the same checks as free listings. Each one emails
@@ -134,7 +134,7 @@ function columnHas_(sh, header, col, value) {
 function checkBusiness_(p, sh, header) {
   var problems = contentProblems_(p, 25, 400);
   if (columnHas_(sh, header, "business_name", p.business_name)) problems.push("duplicate of an earlier submission");
-  return problems.length ? { decision: "review", notes: problems.join("; ") } : { decision: "yes", notes: "Passed all automatic checks" };
+  return problems.length ? { decision: "review", notes: problems.join("; ") } : { decision: "hold", notes: "Passed all automatic checks; free listing goes live " + Utilities.formatDate(new Date(Date.now() + 7 * 864e5), "America/New_York", "MMM d") + " (7 days) unless they pay for Featured" };
 }
 
 function checkEvent_(p) {
