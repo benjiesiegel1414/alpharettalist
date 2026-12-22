@@ -133,6 +133,9 @@ for (const r of sheetEvents) {
 }
 const todayISO = BUILD_DATE;
 events = events.filter(e => (e.end || e.start) >= todayISO).sort((a, b) => a.start.localeCompare(b.start));
+// Rule: every event shows an image. Use its own, else a themed fallback from src/events/.
+const EVENT_FALLBACK = [[/christmas|holiday|santa|carol|nativity|eve service/i, "tree.jpg"], [/menorah|hanukkah|chanukah/i, "menorah.jpg"], [/light/i, "lights.jpg"], [/skat|ice/i, "ice.jpg"], [/market|vendor|craft|maker/i, "market.jpg"], [/jazz|concert|music|symphony|band|choir|messiah|quartet|trio/i, "jazz.jpg"]];
+events.forEach(e => { if (e.image && fs.existsSync(path.join(SRC, e.image.replace("/assets/", "")))) return; const t = e.title + " " + (e.desc || ""); const hit = EVENT_FALLBACK.find(([re]) => re.test(t)); e.image = "/assets/events/" + (hit ? hit[1] : "festival.jpg"); });
 
 const CATS = [
   { id: "restaurants", label: "Restaurants", blurb: "Dining, cafes, takeout" },
@@ -259,10 +262,11 @@ ${tabbar(urlPath)}
 
 const crumbsHTML = (items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map((it, i) => (i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(it[0])}</span>`)).join("")}</nav>`;
 const crumbsLD = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it[0], item: SITE + it[1] })) });
-const pageHead = (crumbs, h1, sub, extra = "", img = "") => `
-<section class="page-head${img ? " has-img" : ""}"${img ? ` style="background-image:url(${img})"` : ""}><svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+const HERO_DEFAULT = "/assets/covers/hero-alpharetta.jpg";
+const pageHead = (crumbs, h1, sub, extra = "", img = "") => { img = img || (fs.existsSync(path.join(SRC, "covers/hero-alpharetta.jpg")) ? HERO_DEFAULT : ""); return `
+<section class="page-head${img ? " has-img" : ""}">${img ? `<div class="ph-bg" style="background-image:url(${img})" aria-hidden="true"></div>` : ""}
   <div class="wrap">${crumbsHTML(crumbs)}<h1>${h1}</h1>${sub ? `<p>${sub}</p>` : ""}${extra}</div>
-</section>`;
+</section>`; };
 
 // Area (neighborhood) pages: every area with 3+ listings gets /areas/<slug>/; Avalon and Halcyon go to their full guides.
 const areaName = (a) => String(a || "").replace(/^nearby - /i, "").replace(/ \(nearby\)$/i, "").trim();
@@ -270,10 +274,30 @@ const AREA_COUNTS = {}; places.forEach(p => { const a = areaName(p.area); if (a)
 const areaUrl = (a) => { const n = areaName(a); if (!n) return ""; if (n === "Avalon") return "/avalon/"; if (n === "Halcyon") return "/halcyon/"; return AREA_COUNTS[n] >= 3 ? `/areas/${slugify(n)}/` : ""; };
 // Header photo for an area page: src/covers/area-<slug>.jpg (Gemini images, softened)
 const areaImg = (a) => { const n = areaName(a); const f = `area-${slugify(n)}`; return n && fs.existsSync(path.join(SRC, "covers", f + ".jpg")) ? `/assets/covers/${f}.jpg` : ""; };
+// Every listing gets a photo: its own Featured photo, a landmark photo, or a category photo from src/types/<key>.jpg
+const TYPE_RULES = [
+  [/hvac|heating|air cond/i, "hvac"], [/plumb/i, "plumber"], [/electric/i, "electrician"], [/roof/i, "roofer"], [/mover|moving/i, "movers"], [/tree|stump/i, "tree"], [/pool/i, "pool"], [/garage door|overhead door/i, "garage"], [/landscap|lawn/i, "landscaping"], [/handyman/i, "handyman"], [/carpet/i, "carpet"], [/clean|maid/i, "cleaning"], [/paint(?!.*pottery)/i, "painter"], [/pest/i, "pest"], [/remodel|construction|design and/i, "remodel"], [/auto|collision|car |detailing|tire/i, "auto"],
+  [/\bvet\b|veterinar|animal/i, "vet"], [/orthodont/i, "orthodontist"], [/dentist|dental|smile|implant/i, "dentist"], [/eye|optom|vision/i, "eye"], [/pediatric(?!.*dent)|pediatrician/i, "pediatrician"], [/urgent/i, "urgentcare"], [/derma/i, "dermatology"], [/physical therapy|spine|orthop/i, "pt"], [/senior|assisted|memory care|55\+/i, "senior"], [/chiro/i, "chiro"], [/counsel|therap/i, "counseling"], [/hospital(?!.*animal)|medical campus/i, "hospital"], [/primary care|ob\/gyn|medical|clinic|doctor/i, "doctor"], [/\bENT\b/, "doctor"],
+  [/groom|dog wash/i, "groomer"], [/daycare|boarding|pet resort|pet lodge/i, "dogcare"], [/real estate|brokerage|realty/i, "realestate"],
+  [/yoga/i, "yoga"], [/pilates/i, "pilates"], [/martial|bjj|karate|taekwondo|jiu/i, "martialarts"], [/gym(?!nast)|fitness|training|strength|ymca|athletic club|boxing|recovery|crossfit/i, "gym"],
+  [/barber/i, "barber"], [/nail|mani/i, "nails"], [/med ?spa/i, "medspa"], [/spa|wax|float|lash/i, "spa"], [/salon|hair/i, "salon"],
+  [/tutor|learning|brains|kumon/i, "tutoring"], [/live music|jazz/i, "jazz"], [/music|rock/i, "music"], [/dance|ballet/i, "dance"], [/gymnast|acrobat/i, "gymnastics"], [/play|slime|museum.*child|children/i, "playpark"], [/preschool|montessori/i, "preschool"], [/high school/i, "highschool"], [/school|academy|elementary|middle/i, "school"],
+  [/amphithea|concert/i, "concert"], [/law|attorney|legal/i, "law"], [/event venue|venue|wedding/i, "venue"], [/insurance|financ|account|tax|cpa|wealth|marketing|seo|it services|passport|agency/i, "office"],
+  [/hotel|inn\b|suites/i, "hotel"], [/escape/i, "escape"], [/amphithea|concert/i, "concert"], [/movie|cinema|theat(er|re)(?!.*ballet)/i, "movies"], [/golf/i, "golf"], [/jazz|live music/i, "jazz"], [/market|food truck/i, "market"], [/arcade|entertainment|game|family fun|bowling|skydiv|trampoline|air sports/i, "arcade"],
+  [/dog park/i, "dogpark"], [/trail|greenway|loop/i, "trail"], [/farm/i, "farm"], [/park/i, "park"],
+  [/historic|memorial|walking tour/i, "historic"], [/pottery|fired up/i, "pottery"], [/museum|arts center/i, "museum"], [/gallery|art/i, "gallery"],
+  [/grocery|italian market|food market/i, "grocery"], [/florist|flower/i, "florist"], [/mall|district/i, "mall"], [/book/i, "books"], [/wine/i, "wine"], [/record|vinyl/i, "records"], [/outdoor|athletic|activewear|pickleball|outfitter|lululemon/i, "outdoor"], [/boutique|clothing|apparel|menswear|gifts|decor|furnish|antique|hardware|electronics|tea shop/i, "boutique"]
+];
+const FOOD_RULES = [
+  [/ramen/i, "ramen"], [/sushi|japanese/i, "sushi"], [/korean/i, "korean"], [/thai|malaysian|vietnam/i, "thai"], [/chinese|sichuan|dumpling/i, "chinese"], [/indian/i, "indian"], [/persian|middle eastern|mediterranean|greek|turkish/i, "persian"], [/mexican|tex-mex|latin|taco|spanish/i, "mexican"], [/steak/i, "steak"], [/seafood|cajun|oyster/i, "seafood"], [/pizza/i, "pizza"], [/italian/i, "italian"], [/bbq|barbecue/i, "bbq"], [/burger|wings/i, "burger"], [/boba|bubble tea/i, "boba"], [/bakery|bagel|donut|biscuit/i, "bakery"], [/dessert|ice cream|chocolate|cake|cookie|macaron|fudge|pop/i, "dessert"], [/coffee|cafe|espresso/i, "coffee"], [/brunch|breakfast/i, "brunch"], [/juice|healthy|salad|bowl/i, "healthy"], [/southern/i, "southern"], [/brew/i, "brewery"], [/american|comfort|diner|grill|gastropub|tavern|kitchen/i, "american"], [/bar|tavern|pub|cocktail/i, "bar"]
+];
+const LANDMARK_IMG = { "avalon": "covers/area-avalon.jpg", "downtown-alpharetta": "covers/area-downtown-alpharetta.jpg", "halcyon": "covers/area-halcyon.jpg", "big-creek-greenway": "covers/big-creek-greenway-alpharetta-guide.jpg", "north-point-mall": "covers/area-north-point.jpg" };
+const typeKey = (p) => { const t = [p.type, p.cuisine, p.name].filter(Boolean).join(" "); if (p.cat === "restaurants" || p.cuisine) { for (const [re, k] of FOOD_RULES) if (re.test(p.type + " " + (p.cuisine || ""))) return k; } for (const [re, k] of TYPE_RULES.concat(FOOD_RULES)) if (re.test(p.type + " " + (p.cuisine || ""))) return k; for (const [re, k] of TYPE_RULES.concat(FOOD_RULES)) if (re.test(t)) return k; return p.cat === "restaurants" ? "american" : p.cat === "shopping" ? "boutique" : p.cat === "parks" ? "park" : p.cat === "home" ? "handyman" : p.cat === "health" ? "doctor" : "office"; };
+const listingImg = (p) => { if (p.photos && p.photos[0]) return p.photos[0]; if (LANDMARK_IMG[p.slug] && fs.existsSync(path.join(SRC, LANDMARK_IMG[p.slug]))) return "/assets/" + LANDMARK_IMG[p.slug]; const k = typeKey(p); const CAT_FB = { restaurants: ["restaurant"], shopping: ["boutique"], parks: ["park"], "things-to-do": ["arcade"], arts: ["gallery"], nearby: ["park"], home: ["handyman"], health: ["doctor"], pets: ["vet"], fitness: ["gym"], beauty: ["salon"], kids: ["playpark"], schools: ["school"], services: ["office"], realestate: ["realestate"] }; const FOOD = new Set(["ramen","sushi","korean","thai","chinese","indian","persian","mexican","steak","seafood","pizza","italian","bbq","burger","boba","bakery","dessert","coffee","brunch","healthy","southern","brewery","bar","american"]); const keys = [k, ...(FOOD.has(k) ? ["restaurant"] : []), ...(CAT_FB[p.cat] || [])].filter(x => fs.existsSync(path.join(SRC, "types", x + ".jpg"))); if (!keys.length) return ""; const pick = keys[0] === k ? k : keys[[...p.slug].reduce((a, c) => a + c.charCodeAt(0), 0) % keys.length]; return `/assets/types/${pick}.jpg`; };
 const areaLink = (a, fallback = "Alpharetta") => { const u = areaUrl(a); const label = esc(a || fallback); return u ? `<a class="area-link" href="${u}">${label}</a>` : label; };
 const listingCard = (p) => `
 <article class="listing${p.sponsored ? " sponsored" : ""}${p.premium ? " premium" : ""}" data-cat="${p.cat}" data-search="${esc((p.name + " " + p.type + " " + (p.cuisine || "") + " " + p.desc + " " + (p.area || "") + " " + catLabel(p.cat)).toLowerCase())}">
-  <div class="listing-top"><span>${esc(p.type)}</span>${p.premium ? '<span class="pill feat">Featured</span>' : p.sponsored ? '<span class="pill spons">Sponsored</span>' : p.verified ? '<span class="pill ver">Verified</span>' : ""}</div>${p.premium && p.photos && p.photos[0] ? `<img class="listing-photo" src="${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">` : ""}
+  <div class="listing-top"><span>${esc(p.type)}</span>${p.premium ? '<span class="pill feat">Featured</span>' : p.sponsored ? '<span class="pill spons">Sponsored</span>' : p.verified ? '<span class="pill ver">Verified</span>' : ""}</div>${listingImg(p) ? `<a class="listing-ph" href="/places/${p.slug}/" tabindex="-1" aria-hidden="true"><img class="listing-photo" src="${listingImg(p)}" alt="" loading="lazy" width="720" height="405"></a>` : ""}
   <h3 class="h4"><a href="/places/${p.slug}/">${esc(p.name)}</a></h3>
   <p>${esc(p.desc)}</p>
   <div class="meta"><span>${areaLink(p.area)}</span><a href="/places/${p.slug}/">Details</a></div>
@@ -291,6 +315,7 @@ const pages = []; // for sitemap: [path, lastmod, priority]
 const EXTRA_KEEP = []; // built pages kept out of the sitemap (noindex)
 const add = (urlPath, html, priority = "0.7", lastmod = BUILD_DATE) => { write(urlPath === "/" ? "index.html" : urlPath.replace(/^\//, "") + "index.html", html); pages.push([urlPath, lastmod, priority]); };
 
+const CAT_TILE_IMG = { restaurants: "types/italian.jpg", "things-to-do": "types/arcade.jpg", parks: "types/trail.jpg", shopping: "types/boutique.jpg", home: "types/hvac.jpg", health: "types/doctor.jpg", beauty: "types/salon.jpg" };
 // ---------- Home ----------
 {
   const featured = places.filter(p => p.featured).slice(0, 9);
@@ -298,7 +323,7 @@ const add = (urlPath, html, priority = "0.7", lastmod = BUILD_DATE) => { write(u
   const lead = posts[0], minis = posts.slice(1, 3), rest = posts.slice(3, 9);
   const hi = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HOME_ICONS[k]}</svg>`;
   const cv = (slug) => fs.existsSync(path.join(SRC, "covers", slug + ".jpg")) ? `/assets/covers/${slug}.jpg` : "";
-  const heroImg = ["home-hero", "best-restaurants-downtown-alpharetta-ga"].map(cv).find(Boolean) || ""; // home-hero.jpg: Alpharetta City Hall, softened
+  const heroImg = ["home-hero-2", "home-hero", "best-restaurants-downtown-alpharetta-ga"].map(cv).find(Boolean) || ""; // home-hero.jpg: Alpharetta City Hall, softened
   const homeCats = [["eat", "Restaurants", "restaurants"], ["fun", "Things to do", "things-to-do"], ["park", "Parks and trails", "parks"], ["shop", "Shopping", "shopping"], ["home", "Home services", "home"], ["health", "Health", "health"], ["beauty", "Beauty and spas", "beauty"]].filter(c => counts[c[2]]);
   const homeAreas = [["Avalon", "/avalon/", "avalon-on-ice-skating-alpharetta-2026", "Shops, dining, ice rink"], ["Downtown Alpharetta", "/areas/downtown-alpharetta/", "best-restaurants-downtown-alpharetta-ga", "City Center and Town Green"], ["Halcyon", "/halcyon/", "halcyon-alpharetta-guide-restaurants-shops-things-to-do", "Dining and the Greenway"], ["Big Creek Greenway", "/places/big-creek-greenway/", "big-creek-greenway-alpharetta-guide", "Trails and parks"]];
   const paid = places.filter(p => p.premium);
@@ -315,10 +340,12 @@ const add = (urlPath, html, priority = "0.7", lastmod = BUILD_DATE) => { write(u
   <div class="m-chips"><a class="hot" href="/events/">This weekend</a><a href="/restaurants/">Restaurants</a>${season.length ? `<a href="/blog/${season[0].slug}/">Holiday events</a>` : ""}<a href="/avalon/">Avalon</a><a href="/halcyon/">Halcyon</a><a href="/things-to-do/">Things to do</a><a href="/services/">Home services</a></div>
 </div></section>
 
+<nav class="m-jump" aria-label="On this page"><div class="wrap"><a href="#events">This week</a><a href="#directory">Directory</a><a href="#areas">Areas</a><a href="#featured">Featured</a><a href="#news">News</a><a href="/events/">Events calendar</a><a href="/add-your-business/">Add your business</a></div></nav>
+
 ${events.length ? `<section class="m-sec" id="events"><div class="wrap"><div class="m-head"><h2>Happening this week</h2><a href="/events/">All events</a></div><div class="m-row">${events.slice(0, 4).map(evCard).join("")}</div></div></section>` : ""}
 
 <section class="m-sec" id="directory"><div class="wrap"><div class="m-head"><h2>Browse the directory</h2><a href="/directory/">See all ${places.length}</a></div>
-  <div class="m-cats">${homeCats.map(c => `<a class="m-cat" href="/directory/?cat=${c[2]}"><i>${hi(c[0])}</i><strong>${c[1]}</strong><span>${counts[c[2]]} places</span></a>`).join("")}<a class="m-cat" href="/directory/"><i>${hi("more")}</i><strong>All categories</strong><span>${places.length} places</span></a></div>
+  <div class="m-cats">${homeCats.map(c => { const im = CAT_TILE_IMG[c[2]]; const has = im && fs.existsSync(path.join(SRC, im)); return `<a class="m-cat${has ? " ph" : ""}" href="${c[2] === "restaurants" ? "/restaurants/" : c[2] === "things-to-do" ? "/things-to-do/" : c[2] === "home" ? "/services/" : "/directory/?cat=" + c[2]}">${has ? `<img src="/assets/${im}" alt="" loading="lazy" width="400" height="300">` : ""}<i>${hi(c[0])}</i><strong>${c[1]}</strong><span>${counts[c[2]]} places</span></a>`; }).join("")}<a class="m-cat all" href="/directory/"><i>${hi("more")}</i><strong>All categories</strong><span>${places.length} places</span></a></div>
 </div></section>
 
 <section class="m-sec" id="areas"><div class="wrap"><div class="m-head"><h2>Explore by area</h2><a href="/areas/">All areas</a></div>
@@ -326,7 +353,7 @@ ${events.length ? `<section class="m-sec" id="events"><div class="wrap"><div cla
 </div></section>
 
 <section class="m-sec alt" id="featured"><div class="wrap"><div class="m-head"><h2>Featured local businesses</h2><a href="/advertise/#featured-spots">Get Featured</a></div>
-  <div class="m-row">${paid.slice(0, 4).map(p => `<a class="m-fc paid" href="/places/${p.slug}/">${p.photos && p.photos[0] ? `<img src="${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">` : ""}<span class="bd">&#9733; Featured customer</span><strong>${esc(p.name)}</strong><span>${esc(p.type)} &middot; ${esc(p.area || "Alpharetta")}</span></a>`).join("")}${Array.from({ length: Math.max(0, 4 - paid.length) }, () => `<a class="m-fc you" href="/advertise/#featured-spots"><span class="bd">Open spot</span><strong>Your business here</strong><span>Top of your category, with photos.</span><em>$19/month</em></a>`).join("")}</div>
+  <div class="m-row">${paid.slice(0, 4).map(p => `<a class="m-fc paid" href="/places/${p.slug}/">${p.photos && p.photos[0] ? `<img src="${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">` : ""}<span class="bd">&#9733; Featured customer</span><strong>${esc(p.name)}</strong><span>${esc(p.type)} &middot; ${esc(p.area || "Alpharetta")}</span></a>`).join("")}${Array.from({ length: Math.max(0, 4 - paid.length) }, () => `<a class="m-fc you" href="/advertise/#featured-spots"><span class="you-plus" aria-hidden="true">+</span><span class="bd">Open spot</span><strong>Your business here</strong><span class="you-sub">Be the first name locals see</span><ul class="you-perks"><li>Top of your category</li><li>Photos and logo</li><li>Link to your website</li></ul><em>Claim this spot &middot; $19/mo</em></a>`).join("")}</div>
 </div></section>
 
 <section class="m-sec" id="news"><div class="wrap"><div class="m-head"><h2>Latest from Alpharetta</h2><a href="/blog/">All news and guides</a></div>
@@ -429,6 +456,7 @@ function listDataBlock(list, h1) {
 }
 // ---------- Directory (all) ----------
 function directoryPage({ urlPath, crumbs, h1, sub, title, description, list, showFilters = true, intro = "", heroImg = "" }) {
+  if (heroImg && !fs.existsSync(path.join(SRC, heroImg.replace("/assets/", "")))) heroImg = "";
   list = [...list.filter(p => p.premium), ...list.filter(p => !p.premium)];
   const cats = CATS.filter(c => list.some(p => p.cat === c.id));
   const heroExtra = showFilters ? `<div class="search page-search"><label for="dir-q" style="flex:1;display:flex"><span class="sr">Search the directory</span><input id="dir-q" type="search" placeholder="Search by name, cuisine or type"></label><span class="page-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></div>
@@ -448,7 +476,7 @@ function directoryPage({ urlPath, crumbs, h1, sub, title, description, list, sho
   add(urlPath, layout({ title, description, urlPath, body, jsonld: ld }), "0.9");
 }
 
-directoryPage({
+directoryPage({ heroImg: "/assets/covers/hero-directory.jpg", 
   urlPath: "/directory/", crumbs: [["Home", "/"], ["Directory", "/directory/"]],
   h1: "The Alpharetta, GA directory", sub: "Restaurants, parks, entertainment, shopping and local businesses across Alpharetta, Georgia.",
   title: "Alpharetta, GA Local Directory: Restaurants, Parks, Shopping and Businesses",
@@ -457,7 +485,7 @@ directoryPage({
 });
 
 const listIntro = (html) => `<div class="prose prose-narrow" style="margin-bottom:28px">${html}</div>`;
-directoryPage({
+directoryPage({ heroImg: "/assets/covers/hero-restaurants.jpg", 
   urlPath: "/restaurants/", crumbs: [["Home", "/"], ["Restaurants", "/restaurants/"]],
   h1: "The best restaurants in Alpharetta, GA", sub: "Where Alpharetta eats, from Avalon date nights to downtown brunch and late night tacos.",
   title: "Alpharetta Restaurants: Best Places to Eat in Alpharetta, GA (2026)",
@@ -465,7 +493,7 @@ directoryPage({
   list: places.filter(p => p.cat === "restaurants"),
   intro: listIntro(`<p>Alpharetta's dining scene runs from the chef-driven restaurants of <a href="/places/avalon/">Avalon</a> to the porches and patios of <a href="/places/downtown-alpharetta/">Downtown Alpharetta</a>, with more along Windward Parkway and the North Point corridor. Below are the spots locals talk about most, grouped so you can filter by type.</p>`)
 });
-directoryPage({
+directoryPage({ heroImg: "/assets/covers/hero-things-to-do.jpg", 
   urlPath: "/things-to-do/", crumbs: [["Home", "/"], ["Things to do", "/things-to-do/"]],
   h1: "Things to do in Alpharetta, GA", sub: "Parks and trails, live music, family fun, shopping districts and easy day trips.",
   title: "Things to Do in Alpharetta, GA: Avalon, Parks, Concerts and Family Fun",
@@ -546,7 +574,7 @@ for (const sp of SERVICE_PAGES) {
   ];
   const intro = listIntro(`<p>Looking for the best ${sp.noun.toLowerCase()} in Alpharetta, Georgia? Here are ${list.length} local providers for ${sp.blurb} in and around Alpharetta, with addresses and phone numbers where available.</p>${sp.guide || ""}${SERVICE_GUIDES[sp.slug] && SERVICE_GUIDES[sp.slug].paras ? `<h2 style="font-family:var(--serif);font-weight:500;font-size:24px;margin:22px 0 8px">${esc(SERVICE_GUIDES[sp.slug].heading)}</h2>${SERVICE_GUIDES[sp.slug].paras.map(t => `<p>${esc(t)}</p>`).join("")}` : ""}<h2 style="font-family:var(--serif);font-weight:500;font-size:24px;margin:22px 0 8px">Tips for hiring ${sp.noun.toLowerCase()} in Alpharetta</h2><ul>${sp.tips.map(t => `<li>${t}</li>`).join("")}</ul><p>Own one of these businesses? <a href="/add-your-business/">Claim or add your listing</a> for free.</p>`)
     + `<div class="prose prose-narrow" style="margin:28px 0"><h2 style="font-family:var(--serif);font-weight:500;font-size:24px">Frequently asked questions</h2>${faqs.map(f => `<h3 style="font-size:17px;margin:16px 0 4px">${f.q}</h3><p>${f.a}</p>`).join("")}</div>`;
-  directoryPage({
+  directoryPage({ heroImg: `/assets/covers/hero-home-services.jpg`,
     urlPath: url, crumbs: [["Home", "/"], ["Local services", "/services/"], [sp.noun, url]],
     h1: `Best ${sp.noun} in Alpharetta, GA`, sub: `Local ${sp.noun.toLowerCase()} serving Alpharetta and North Fulton: ${sp.blurb}.`,
     title: `Best ${sp.noun} in Alpharetta, GA (${new Date(BUILD_DATE).getFullYear()} Guide)`,
@@ -555,7 +583,7 @@ for (const sp of SERVICE_PAGES) {
   });
 }
 const serviceLinks = `<div class="prose prose-narrow" style="margin-bottom:24px"><h2 style="font-family:var(--serif);font-weight:500;font-size:24px">Browse by service</h2><p>${SERVICE_PAGES.filter(sp => places.filter(p => (sp.cats || SVC_CATS).includes(p.cat) && sp.re.test(p.type + " " + p.name)).length >= 2).map(sp => `<a href="/services/${sp.slug}/">${sp.noun}</a>`).join(" &middot; ")}</p></div>`;
-directoryPage({
+directoryPage({ heroImg: "/assets/covers/hero-home-services.jpg", 
   urlPath: "/services/", crumbs: [["Home", "/"], ["Local services", "/services/"]],
   h1: "Local services in Alpharetta, GA", sub: "HVAC and plumbing, dentists, veterinarians, gyms, spas and real estate, serving Alpharetta and North Fulton.",
   title: "Alpharetta, GA Local Services: HVAC, Plumbers, Dentists, Vets, Gyms and More",
@@ -652,7 +680,7 @@ for (const p of places) {
   const lead = nameHasCity ? `${p.name} in ${city}, GA` : `${p.name} ${city}, GA`;
   const title = p.title || ((p.hours || p.phone) && p.cat !== "coming-soon" ? `${lead}: ${extras.join(", ").replace(/, ([^,]*)$/, " & $1")}` : `${p.name}, ${city} GA: ${p.type}${p.cat === "restaurants" && street ? ", " + street.split(",")[0] : ""}`);
   const body = `
-<section class="pl-head${p.premium ? " is-featured" : ""}"><div class="wrap">
+<section class="pl-head${p.premium ? " is-featured" : ""}${listingImg(p) ? " has-img" : ""}">${listingImg(p) ? `<div class="ph-bg" style="background-image:url(${listingImg(p)})" aria-hidden="true"></div>` : ""}<div class="wrap">
   ${crumbsHTML(crumbs)}
   <div class="pl-title">${p.premium && p.logo ? `<img class="pl-logo" src="${p.logo}" alt="${esc(p.name)} logo" width="88" height="88">` : ""}<div><span class="pill ver" style="background:rgba(255,255,255,.14);color:#fff">${esc(catLabel(p.cat))}</span>${p.premium ? ' <span class="pill feat">Featured</span>' : ""}<h1>${esc(p.name)}</h1><p>${esc(p.type)}${p.area ? " &middot; " + areaLink(p.area) : ""}</p></div></div>
   ${actions}
@@ -1162,6 +1190,7 @@ for (const f of fs.readdirSync(path.join(SRC, "static"))) fs.copyFileSync(path.j
 
 if (fs.existsSync(path.join(SRC, "events"))) { fs.mkdirSync(path.join(OUT, "assets/events"), { recursive: true }); for (const f of fs.readdirSync(path.join(SRC, "events"))) fs.copyFileSync(path.join(SRC, "events", f), path.join(OUT, "assets/events", f)); }
 if (fs.existsSync(path.join(SRC, "premium"))) { fs.mkdirSync(path.join(OUT, "assets/premium"), { recursive: true }); for (const f of fs.readdirSync(path.join(SRC, "premium"))) fs.copyFileSync(path.join(SRC, "premium", f), path.join(OUT, "assets/premium", f)); }
+if (fs.existsSync(path.join(SRC, "types"))) { fs.mkdirSync(path.join(OUT, "assets/types"), { recursive: true }); for (const f of fs.readdirSync(path.join(SRC, "types"))) fs.copyFileSync(path.join(SRC, "types", f), path.join(OUT, "assets/types", f)); }
 if (fs.existsSync(path.join(SRC, "covers"))) { fs.mkdirSync(path.join(OUT, "assets/covers"), { recursive: true }); for (const f of fs.readdirSync(path.join(SRC, "covers"))) fs.copyFileSync(path.join(SRC, "covers", f), path.join(OUT, "assets/covers", f)); }
 // Remove pages left over from earlier builds (e.g. listings for businesses that closed) so they 404 instead of lingering.
 {
