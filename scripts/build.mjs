@@ -878,12 +878,14 @@ const bizCoreFields = (descHint, minWords) => `
     ["Book now / reservation button", no, tick],
     ["Facebook and Instagram links", no, tick],
     ["Mentions in related guides (Avalon, Halcyon, holiday, kids and more)", no, tick],
+    ["Website link and local citation that supports your local SEO", "Basic link", "<strong>Prominent link, plus links from related guides</strong>"],
+    ["Goes live", "Within 7 to 14 days", "<strong>Right away (fast pass)</strong>"],
     ["Priority updates whenever your hours or info change", no, tick],
     ["Review before going live", "Automatic checks", "Personal setup by our team"]
   ];
   const faqs = [
-    { q: "Is the free listing really free?", a: "Yes. A basic listing with your name, address, phone, hours and a short description is free. Fill out the form on this page and, if it passes our checks, it usually goes live within the hour." },
-    { q: "What do I get with a Featured listing?", a: "Your business is pinned to the top of its category and service pages with a Featured badge, and your page gets your logo, up to 10 photos, a deals box, a booking button, social links, a longer write-up and mentions in related Alpharetta guides." },
+    { q: "Is the free listing really free?", a: "Yes. A basic listing with your name, address, phone, hours and a short description is free. Fill out the form on this page and, if it passes our checks, it goes live within 7 to 14 days. Want to skip the wait? A Featured listing works as a fast pass and goes live right away." },
+    { q: "What do I get with a Featured listing?", a: "Your business is pinned to the top of its category and service pages with a Featured badge, and your page gets your logo, up to 10 photos, a deals box, a booking button, social links, a longer write-up and mentions in related Alpharetta guides. You also get a link to your website from a trusted local Alpharetta site, plus a consistent local listing of your name, address and phone, the kind of local mentions that support your visibility in Google local search and send customers straight to your site." },
     { q: "How does Lifetime work?", a: "Lifetime is a single $49 payment at our founding price. Your listing stays Featured for as long as Alpharetta List runs, with no monthly bill. The founding price will go up as the site grows." },
     { q: "Can I cancel the monthly plan?", a: "Yes, anytime. Your listing goes back to a free listing at the end of the billing period, and nothing else changes." },
     { q: "What happens after I pay?", a: "Stripe takes you straight to a setup page where you upload your logo and photos and fill in your details. Your Featured listing goes through quick automatic checks and usually goes live within the hour." },
@@ -1031,7 +1033,7 @@ formPage({
       <p class="spot-price"><b>$19</b><span>/month</span><em>Cancel anytime</em></p>
       <p><strong>What it is:</strong> one of only four business cards in the &ldquo;Featured local businesses&rdquo; row on the Alpharetta List homepage. Your card shows your business name, what you do and your area, and links to your own Featured page.</p>
       <p><strong>Where it is:</strong> on the <a href="/#featured">homepage</a>, right under &ldquo;Explore by area&rdquo; and above the latest news. On phones it is a swipeable row. It is the first place on the site where visitors see local businesses.</p>
-      <ul class="spot-list">${["A homepage spot, one of only four", "<strong>Pinned to the top</strong> of your category in the directory", "Your own page with logo and <strong>up to 10 photos</strong>", "Book now button, social links and a specials box", "Mentions in related Alpharetta guides"].map(t => `<li>${t}</li>`).join("")}</ul>
+      <ul class="spot-list">${["A homepage spot, one of only four", "<strong>Pinned to the top</strong> of your category in the directory", "Your own page with logo and <strong>up to 10 photos</strong>", "Book now button, social links and a specials box", "Mentions in related Alpharetta guides", "A link to your website from a local Alpharetta site, which helps <strong>your local SEO</strong> and sends you customers", "<strong>Fast pass:</strong> live right away, no waiting in the free queue"].map(t => `<li>${t}</li>`).join("")}</ul>
       <a class="btn btn-primary spot-btn" href="${STRIPE_MONTHLY}" rel="noopener">Claim a Featured spot for $19/month</a>
       <p class="spot-fine">Secure checkout by Stripe. Right after checkout you'll add your details, logo and photos, and your listing usually goes live within the hour. ${spotsOpen > 0 ? "Homepage spots are first come, first served." : "The four homepage spots are full right now, so new Featured businesses get everything else and the next homepage spot that opens."}</p>
     </div>
@@ -1056,7 +1058,7 @@ formPage({
   <h2 class="ad-h">Ways to sponsor</h2>
   <div class="ad-grid ad-grid-2">
     ${card("Directory sponsor", "Become the presenting sponsor of the Alpharetta List directory or one category, like Eat and Drink, Home services or Health and medical, with your brand at the top of the page.")}
-    ${card("Featured listing", "Pin your business to the top of its category with your logo, photos and a booking button. $19/month, and you can <a href=\"#featured-spots\">buy it online</a> in two minutes.")}
+    ${card("Featured listing", "Pin your business to the top of its category with your logo, photos, a booking button and a link to your website that supports your local SEO. It also skips the free listing queue. $19/month, and you can <a href=\"#featured-spots\">buy it online</a> in two minutes.")}
     ${card("Sponsored guide", "A dedicated, clearly labeled article about your business, menu, opening or offer, written for local readers and promoted across the site.")}
     ${card("Events calendar sponsor", "Promote your event or venue at the top of the Alpharetta events calendar, one of the most-visited pages for things to do.")}
   </div>
