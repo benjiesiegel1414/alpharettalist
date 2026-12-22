@@ -262,8 +262,8 @@ ${tabbar(urlPath)}
 
 const crumbsHTML = (items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map((it, i) => (i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(it[0])}</span>`)).join("")}</nav>`;
 const crumbsLD = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it[0], item: SITE + it[1] })) });
-const HERO_DEFAULT = "/assets/covers/hero-alpharetta.jpg";
-const pageHead = (crumbs, h1, sub, extra = "", img = "") => { img = img || (fs.existsSync(path.join(SRC, "covers/hero-alpharetta.jpg")) ? HERO_DEFAULT : ""); return `
+const HERO_DEFAULT = "/assets/covers/area-avalon.jpg";
+const pageHead = (crumbs, h1, sub, extra = "", img = "") => { img = img || (fs.existsSync(path.join(SRC, "covers/area-avalon.jpg")) ? HERO_DEFAULT : ""); return `
 <section class="page-head${img ? " has-img" : ""}">${img ? `<div class="ph-bg" style="background-image:url(${img})" aria-hidden="true"></div>` : ""}
   <div class="wrap">${crumbsHTML(crumbs)}<h1>${h1}</h1>${sub ? `<p>${sub}</p>` : ""}${extra}</div>
 </section>`; };
@@ -293,7 +293,7 @@ const FOOD_RULES = [
 ];
 const LANDMARK_IMG = { "avalon": "covers/area-avalon.jpg", "downtown-alpharetta": "covers/area-downtown-alpharetta.jpg", "halcyon": "covers/area-halcyon.jpg", "big-creek-greenway": "covers/big-creek-greenway-alpharetta-guide.jpg", "north-point-mall": "covers/area-north-point.jpg" };
 const typeKey = (p) => { const t = [p.type, p.cuisine, p.name].filter(Boolean).join(" "); if (p.cat === "restaurants" || p.cuisine) { for (const [re, k] of FOOD_RULES) if (re.test(p.type + " " + (p.cuisine || ""))) return k; } for (const [re, k] of TYPE_RULES.concat(FOOD_RULES)) if (re.test(p.type + " " + (p.cuisine || ""))) return k; for (const [re, k] of TYPE_RULES.concat(FOOD_RULES)) if (re.test(t)) return k; return p.cat === "restaurants" ? "american" : p.cat === "shopping" ? "boutique" : p.cat === "parks" ? "park" : p.cat === "home" ? "handyman" : p.cat === "health" ? "doctor" : "office"; };
-const listingImg = (p) => { if (p.photos && p.photos[0]) return p.photos[0]; if (LANDMARK_IMG[p.slug] && fs.existsSync(path.join(SRC, LANDMARK_IMG[p.slug]))) return "/assets/" + LANDMARK_IMG[p.slug]; const k = typeKey(p); const CAT_FB = { restaurants: ["restaurant"], shopping: ["boutique"], parks: ["park"], "things-to-do": ["arcade"], arts: ["gallery"], nearby: ["park"], home: ["handyman"], health: ["doctor"], pets: ["vet"], fitness: ["gym"], beauty: ["salon"], kids: ["playpark"], schools: ["school"], services: ["office"], realestate: ["realestate"] }; const FOOD = new Set(["ramen","sushi","korean","thai","chinese","indian","persian","mexican","steak","seafood","pizza","italian","bbq","burger","boba","bakery","dessert","coffee","brunch","healthy","southern","brewery","bar","american"]); const keys = [k, ...(FOOD.has(k) ? ["restaurant"] : []), ...(CAT_FB[p.cat] || [])].filter(x => fs.existsSync(path.join(SRC, "types", x + ".jpg"))); if (!keys.length) return ""; const pick = keys[0] === k ? k : keys[[...p.slug].reduce((a, c) => a + c.charCodeAt(0), 0) % keys.length]; return `/assets/types/${pick}.jpg`; };
+const listingImg = (p) => { if (p.photos && p.photos[0]) return p.photos[0]; if (LANDMARK_IMG[p.slug] && fs.existsSync(path.join(SRC, LANDMARK_IMG[p.slug]))) return "/assets/" + LANDMARK_IMG[p.slug]; return ""; };
 const areaLink = (a, fallback = "Alpharetta") => { const u = areaUrl(a); const label = esc(a || fallback); return u ? `<a class="area-link" href="${u}">${label}</a>` : label; };
 const listingCard = (p) => `
 <article class="listing${p.sponsored ? " sponsored" : ""}${p.premium ? " premium" : ""}" data-cat="${p.cat}" data-search="${esc((p.name + " " + p.type + " " + (p.cuisine || "") + " " + p.desc + " " + (p.area || "") + " " + catLabel(p.cat)).toLowerCase())}">
@@ -476,7 +476,7 @@ function directoryPage({ urlPath, crumbs, h1, sub, title, description, list, sho
   add(urlPath, layout({ title, description, urlPath, body, jsonld: ld }), "0.9");
 }
 
-directoryPage({ heroImg: "/assets/covers/hero-directory.jpg", 
+directoryPage({ heroImg: "/assets/covers/area-downtown-alpharetta.jpg", 
   urlPath: "/directory/", crumbs: [["Home", "/"], ["Directory", "/directory/"]],
   h1: "The Alpharetta, GA directory", sub: "Restaurants, parks, entertainment, shopping and local businesses across Alpharetta, Georgia.",
   title: "Alpharetta, GA Local Directory: Restaurants, Parks, Shopping and Businesses",
@@ -485,7 +485,7 @@ directoryPage({ heroImg: "/assets/covers/hero-directory.jpg",
 });
 
 const listIntro = (html) => `<div class="prose prose-narrow" style="margin-bottom:28px">${html}</div>`;
-directoryPage({ heroImg: "/assets/covers/hero-restaurants.jpg", 
+directoryPage({ heroImg: "/assets/covers/best-restaurants-downtown-alpharetta-ga.jpg", 
   urlPath: "/restaurants/", crumbs: [["Home", "/"], ["Restaurants", "/restaurants/"]],
   h1: "The best restaurants in Alpharetta, GA", sub: "Where Alpharetta eats, from Avalon date nights to downtown brunch and late night tacos.",
   title: "Alpharetta Restaurants: Best Places to Eat in Alpharetta, GA (2026)",
@@ -493,7 +493,7 @@ directoryPage({ heroImg: "/assets/covers/hero-restaurants.jpg",
   list: places.filter(p => p.cat === "restaurants"),
   intro: listIntro(`<p>Alpharetta's dining scene runs from the chef-driven restaurants of <a href="/places/avalon/">Avalon</a> to the porches and patios of <a href="/places/downtown-alpharetta/">Downtown Alpharetta</a>, with more along Windward Parkway and the North Point corridor. Below are the spots locals talk about most, grouped so you can filter by type.</p>`)
 });
-directoryPage({ heroImg: "/assets/covers/hero-things-to-do.jpg", 
+directoryPage({ heroImg: "/assets/covers/things-to-do-alpharetta-ga.jpg", 
   urlPath: "/things-to-do/", crumbs: [["Home", "/"], ["Things to do", "/things-to-do/"]],
   h1: "Things to do in Alpharetta, GA", sub: "Parks and trails, live music, family fun, shopping districts and easy day trips.",
   title: "Things to Do in Alpharetta, GA: Avalon, Parks, Concerts and Family Fun",
@@ -574,7 +574,7 @@ for (const sp of SERVICE_PAGES) {
   ];
   const intro = listIntro(`<p>Looking for the best ${sp.noun.toLowerCase()} in Alpharetta, Georgia? Here are ${list.length} local providers for ${sp.blurb} in and around Alpharetta, with addresses and phone numbers where available.</p>${sp.guide || ""}${SERVICE_GUIDES[sp.slug] && SERVICE_GUIDES[sp.slug].paras ? `<h2 style="font-family:var(--serif);font-weight:500;font-size:24px;margin:22px 0 8px">${esc(SERVICE_GUIDES[sp.slug].heading)}</h2>${SERVICE_GUIDES[sp.slug].paras.map(t => `<p>${esc(t)}</p>`).join("")}` : ""}<h2 style="font-family:var(--serif);font-weight:500;font-size:24px;margin:22px 0 8px">Tips for hiring ${sp.noun.toLowerCase()} in Alpharetta</h2><ul>${sp.tips.map(t => `<li>${t}</li>`).join("")}</ul><p>Own one of these businesses? <a href="/add-your-business/">Claim or add your listing</a> for free.</p>`)
     + `<div class="prose prose-narrow" style="margin:28px 0"><h2 style="font-family:var(--serif);font-weight:500;font-size:24px">Frequently asked questions</h2>${faqs.map(f => `<h3 style="font-size:17px;margin:16px 0 4px">${f.q}</h3><p>${f.a}</p>`).join("")}</div>`;
-  directoryPage({ heroImg: `/assets/covers/hero-home-services.jpg`,
+  directoryPage({ heroImg: `/assets/covers/moving-to-alpharetta-ga-guide.jpg`,
     urlPath: url, crumbs: [["Home", "/"], ["Local services", "/services/"], [sp.noun, url]],
     h1: `Best ${sp.noun} in Alpharetta, GA`, sub: `Local ${sp.noun.toLowerCase()} serving Alpharetta and North Fulton: ${sp.blurb}.`,
     title: `Best ${sp.noun} in Alpharetta, GA (${new Date(BUILD_DATE).getFullYear()} Guide)`,
@@ -583,7 +583,7 @@ for (const sp of SERVICE_PAGES) {
   });
 }
 const serviceLinks = `<div class="prose prose-narrow" style="margin-bottom:24px"><h2 style="font-family:var(--serif);font-weight:500;font-size:24px">Browse by service</h2><p>${SERVICE_PAGES.filter(sp => places.filter(p => (sp.cats || SVC_CATS).includes(p.cat) && sp.re.test(p.type + " " + p.name)).length >= 2).map(sp => `<a href="/services/${sp.slug}/">${sp.noun}</a>`).join(" &middot; ")}</p></div>`;
-directoryPage({ heroImg: "/assets/covers/hero-home-services.jpg", 
+directoryPage({ heroImg: "/assets/covers/moving-to-alpharetta-ga-guide.jpg", 
   urlPath: "/services/", crumbs: [["Home", "/"], ["Local services", "/services/"]],
   h1: "Local services in Alpharetta, GA", sub: "HVAC and plumbing, dentists, veterinarians, gyms, spas and real estate, serving Alpharetta and North Fulton.",
   title: "Alpharetta, GA Local Services: HVAC, Plumbers, Dentists, Vets, Gyms and More",
@@ -738,7 +738,7 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
     organizer: { "@type": "Organization", name: e.organizer || e.venue, url: e.organizerUrl || e.url || SITE + "/events/" },
     performer: { "@type": "PerformingGroup", name: e.performer || e.title },
     offers: { "@type": "Offer", url: e.url || SITE + "/events/#" + e.slug, availability: "https://schema.org/InStock", validFrom: e.start, ...(e.price !== undefined ? { price: String(e.price), priceCurrency: "USD" } : {}) } }));
-  const body = pageHead(crumbs, "Events in Alpharetta, GA", "Festivals, concerts, markets and community events happening in and around Alpharetta.") + `<div class="wrap">${sponsor()}</div>
+  const body = pageHead(crumbs, "Events in Alpharetta, GA", "Festivals, concerts, markets and community events happening in and around Alpharetta.", "", "/assets/events/alpharetta-winter-parade-2026.jpg") + `<div class="wrap">${sponsor()}</div>
 <div class="wrap body-grid"><div>
   <ul class="event-list">${events.map(e => `<li class="event-item" id="${e.slug}">${e.image ? `<div class="ev-img"><img src="${e.image}" alt="${esc(e.title)}" loading="lazy" width="320" height="180"><div class="date">${dateChip(e, true)}</div></div>` : `<div class="date">${dateChip(e, true)}</div>`}
     <div><h3>${esc(e.title)}</h3><div class="when">${evWhen(e)}${e.time ? " &middot; " + esc(e.time) : ""}</div>
@@ -752,7 +752,7 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
 // ---------- Blog ----------
 {
   const crumbs = [["Home", "/"], ["News", "/blog/"]];
-  const body = pageHead(crumbs, "Alpharetta news and guides", "New openings, development updates, local guides, events and everything happening in Alpharetta, Georgia.") + `<div class="wrap">${sponsor()}</div>
+  const body = pageHead(crumbs, "Alpharetta news and guides", "New openings, development updates, local guides, events and everything happening in Alpharetta, Georgia.", "", "/assets/events/alpharetta-christmas-market-2026.jpg") + `<div class="wrap">${sponsor()}</div>
 <section class="wrap" style="padding:20px 0 48px"><div class="post-grid">${posts.map(postCard).join("")}</div></section>
 <div class="wrap">${sponsor()}</div>${newsletter}`;
   add("/blog/", layout({ title: "Alpharetta, GA News and Local Guides | Alpharetta List", description: "Local news and guides for Alpharetta, Georgia: new restaurants, Avalon and downtown updates, things to do, events and more.", urlPath: "/blog/", body, jsonld: [crumbsLD(crumbs)] }), "0.9");
@@ -763,7 +763,7 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
     const content = read(`content/blog/${p.slug}.html`);
     const toc = [...content.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)];
     const others = relatedPosts(p, 6);
-    const body = pageHead(crumbsP, esc(p.h1), "", `<div class="article-meta"><span>By Alpharetta List staff</span><span>Published <time datetime="${p.published}">${fmtDate(p.published)}</time></span>${p.updated !== p.published ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ""}<span>${p.readMins} min read</span></div>`) + `<div class="wrap">${sponsor()}</div>
+    const body = pageHead(crumbsP, esc(p.h1), "", `<div class="article-meta"><span>By Alpharetta List staff</span><span>Published <time datetime="${p.published}">${fmtDate(p.published)}</time></span>${p.updated !== p.published ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ""}<span>${p.readMins} min read</span></div>`, coverFile(p)) + `<div class="wrap">${sponsor()}</div>
 <div class="wrap body-grid">
   <article class="prose">
     ${coverFile(p) ? `<figure class="cover">${coverImg(p, true)}</figure>` : ""}
