@@ -4706,5 +4706,177 @@
         "url": "https://blog.ticketmaster.com/venue-faq-ameris-bank-amphitheatre-atlanta-ga"
       }
     ]
+  },
+  {
+    "slug": "late-night-food-drinks-alpharetta-ga",
+    "title": "What's Open Late in Alpharetta: Every Spot Open Past 10 p.m.",
+    "seoTitle": "Late Night Food & Drinks in Alpharetta, GA: Open Past 10pm (Checked)",
+    "h1": "What's Open Late in Alpharetta, GA: Every Restaurant, Bar and Fun Spot Open Past 10 p.m.",
+    "description": "Every Alpharetta restaurant, bar and entertainment spot open past 10 p.m., checked against each business's own hours: which stay open until 2 a.m., midnight and 11 p.m., plus the short weeknight late list.",
+    "category": "Eat and Drink",
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "readMins": 6,
+    "coverPrompt": "Photorealistic downtown Georgia street at night with glowing restaurant windows and a rooftop bar, no text",
+    "faq": [
+      {
+        "q": "What restaurants are open late in Alpharetta?",
+        "a": "Downtown, Efendi Mediterranean, Taffer's Tavern and Up On The Roof stay open until midnight most nights and 2 a.m. on Fridays and Saturdays. Taco Mac Old Milton is open until midnight Sunday through Thursday and 1 a.m. on weekends, and Kona Grill at Avalon stays open until midnight most nights."
+      },
+      {
+        "q": "What is open until 2 a.m. in Alpharetta?",
+        "a": "On Fridays and Saturdays, Roaring Social, Up On The Roof, Taffer's Tavern and Efendi Mediterranean downtown and Main Event at North Point are open until 2 a.m."
+      },
+      {
+        "q": "Where can I get food late on a weeknight in Alpharetta?",
+        "a": "Only a handful of places stay open past 10 p.m. Sunday through Thursday, including Efendi, Taffer's Tavern, Up On The Roof, Taco Mac Old Milton, Kona Grill, Dave & Buster's and Main Event."
+      },
+      {
+        "q": "Where can I get dessert late in Alpharetta?",
+        "a": "Jeni's Splendid Ice Creams at Avalon is open until midnight Sunday through Thursday and 1 a.m. on Fridays and Saturdays. Cafe Intermezzo at Avalon serves desserts and coffee until midnight on Fridays and Saturdays."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Roaring Social: official hours",
+        "url": "https://www.roaringsocialalpharetta.com"
+      },
+      {
+        "name": "Up On The Roof: official hours",
+        "url": "https://eatupdrinkup.net/alpharetta-ga/"
+      },
+      {
+        "name": "Taffer's Tavern: official hours",
+        "url": "https://tafferstavern.com/locations/alpharetta"
+      },
+      {
+        "name": "Efendi Mediterranean Restaurant: official hours",
+        "url": "https://www.efendius.com/"
+      },
+      {
+        "name": "Main Event Entertainment: official hours",
+        "url": "https://www.mainevent.com/locations/georgia/alpharetta/"
+      },
+      {
+        "name": "Taco Mac Old Milton: official hours",
+        "url": "https://tacomac.com/locations/4305-old-milton-pkwy-alpharetta-ga-30022/"
+      },
+      {
+        "name": "Jeni's Splendid Ice Creams: official hours",
+        "url": "https://www.experienceavalon.com/restaurants/jeni-s-splendid-ice-creams"
+      },
+      {
+        "name": "Cafe Intermezzo: official hours",
+        "url": "https://www.cafeintermezzo.com/alpharetta-ga"
+      },
+      {
+        "name": "Dave & Buster's Alpharetta: official hours",
+        "url": "https://www.daveandbusters.com/us/en/about/locations/alpharetta"
+      },
+      {
+        "name": "Topgolf Alpharetta: official hours",
+        "url": "https://topgolf.com/us/alpharetta/"
+      },
+      {
+        "name": "Shibam Coffee: official hours",
+        "url": "https://shibamcoffee.com/locations"
+      },
+      {
+        "name": "Kona Grill: official hours",
+        "url": "http://www.konagrill.com/locations/alpharetta"
+      },
+      {
+        "name": "Truck & Tap: official hours",
+        "url": "https://truckandtap.com/alpharetta"
+      },
+      {
+        "name": "Carrie's Restaurant and Bar: official hours",
+        "url": "https://www.thehamiltonalpharetta.com/dining.htm"
+      }
+    ]
+  },
+  {
+    "slug": "early-morning-coffee-breakfast-gyms-alpharetta-ga",
+    "title": "Early Birds: Coffee, Breakfast and Gyms Open Early in Alpharetta",
+    "seoTitle": "Early Coffee, Breakfast & Gyms in Alpharetta, GA (Open by 7am)",
+    "h1": "Open Early in Alpharetta, GA: Coffee, Breakfast and Gyms for Early Birds",
+    "description": "Every coffee shop, breakfast spot and gym in Alpharetta that opens early, with exact weekday and weekend opening times checked against each business's own hours.",
+    "category": "Eat and Drink",
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "readMins": 4,
+    "coverPrompt": "Photorealistic sunrise coffee shop counter with a latte and biscuit, warm window light, no text",
+    "faq": [
+      {
+        "q": "What coffee shops open early in Alpharetta?",
+        "a": "Valor Coffee, Warm Waves Coffee, Fuel Coffee and Beignets & Brew all open at 7 a.m. on weekdays. Most open an hour later on weekends."
+      },
+      {
+        "q": "Where can I get breakfast early in Alpharetta?",
+        "a": "J Christopher's, Maple Street Biscuit Company and The Nest Cafe open at 7 a.m. every day, and South City Kitchen at Avalon serves breakfast from 7 a.m. on weekdays."
+      },
+      {
+        "q": "What gyms open the earliest in Alpharetta?",
+        "a": "Life Time Alpharetta opens at 4 a.m. on weekdays. Orangetheory, the Alpharetta Family YMCA and Strength Society open at 5 a.m., and CORE57 and Senergy Fitness open at 5:30 a.m."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Life Time Alpharetta: official hours",
+        "url": "https://www.lifetime.life/locations/ga/alpharetta.html"
+      },
+      {
+        "name": "Orangetheory Fitness Alpharetta: official hours",
+        "url": "https://wellhub.com/en-us/search/partners/orangetheory-fitness-alpharetta-71eb2b59-26eb-47c9-b487-e340201e9bfd/"
+      },
+      {
+        "name": "Ed Isakson / Alpharetta Family YMCA: official hours",
+        "url": "https://www.ymcaatlanta.org/locations/ed-isakson-alpharetta-family-ymca"
+      },
+      {
+        "name": "Strength Society GA: official hours",
+        "url": "https://strengthsocietyga.com/"
+      },
+      {
+        "name": "Valor Coffee: official hours",
+        "url": "https://valor.coffee/visit/alpharetta"
+      },
+      {
+        "name": "Warm Waves Coffee: official hours",
+        "url": "https://warmwavescoffee.com"
+      },
+      {
+        "name": "Beignets & Brew: official hours",
+        "url": "https://www.beignetsandbrew.com/locations"
+      },
+      {
+        "name": "J Christopher's: official hours",
+        "url": "https://jchristophers.com/locations/windward/"
+      },
+      {
+        "name": "Maple Street Biscuit Company: official hours",
+        "url": "https://www.maplestreetbiscuits.com/georgia-locations/alpharetta"
+      },
+      {
+        "name": "The Nest Cafe: official hours",
+        "url": "https://www.thenestcafe.net"
+      },
+      {
+        "name": "South City Kitchen Avalon: official hours",
+        "url": "https://experienceavalon.com/?p=834"
+      },
+      {
+        "name": "BB's Bagels: official hours",
+        "url": "http://bronxbagelsga.com/"
+      },
+      {
+        "name": "Clean Juice: official hours",
+        "url": "https://www.cleanjuice.com/locations/alpharetta"
+      },
+      {
+        "name": "The Southern Porch: official hours",
+        "url": "https://porch62.com"
+      }
+    ]
   }
 ]
