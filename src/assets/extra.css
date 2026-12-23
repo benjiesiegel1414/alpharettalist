@@ -725,3 +725,4 @@ button[disabled]{opacity:.6;cursor:progress}
 .job-disclaimer strong{display:block;margin-bottom:6px;color:var(--ink,#1d1b16)}
 .job-disclaimer p{margin:0 0 8px}.job-disclaimer p:last-child{margin:0}.job-disclaimer p strong{display:inline}
 .chip-row + .pl-section{margin-top:36px}
+.job-plan,.job-plan .spot-list li,.job-plan .plan-price,.job-plan .hint{color:#1d1b16}.job-plan .hint{color:#4a4740}
