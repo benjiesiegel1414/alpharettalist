@@ -166,7 +166,7 @@ const logoSymbol = read("assets/logo-symbol.svg");
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${logoSymbol}</svg>`;
 const logo = (light) => `<a class="brand" href="/" aria-label="Alpharetta List home"><span class="logo-tile${light ? " logo-tile-light" : ""}"><svg width="36" height="36" viewBox="0 0 64 64"><use href="#logo"/></svg></span><span class="brand-name">Alpharetta List<span>Alpharetta, Georgia</span></span></a>`;
 
-const NAV = [["/blog/", "News"], ["/directory/", "Directory"], ["/restaurants/", "Eat and Drink"], ["/services/", "Services"], ["/things-to-do/", "Things to Do"], ["/events/", "Events"], ["/advertise/", "Advertise"]];
+const NAV = [["/blog/", "News"], ["/directory/", "Directory"], ["/restaurants/", "Eat and Drink"], ["/services/", "Services"], ["/things-to-do/", "Things to Do"], ["/events/", "Events"], ["/jobs/", "Jobs"], ["/advertise/", "Advertise"]];
 
 // ---------- Sponsors: not used on AlpharettaList (no ad slots on this site) ----------
 const sponsorBar = "", sponsorRails = "", sponsorShowcase = "";
@@ -178,10 +178,10 @@ const footer = `
   <div class="wrap">
     <div class="foot">
       <div class="foot-brand">${logo(true)}<p>An independent local guide to Alpharetta, Georgia, serving 30004, 30005, 30009 and 30022.</p></div>
-      <div><h2 class="foot-h">Read</h2><ul><li><a href="/blog/">News and guides</a></li><li><a href="/events/">Events</a></li><li><a href="/things-to-do/">Things to do</a></li><li><a href="/directory/?cat=parks">Parks and trails</a></li></ul></div>
+      <div><h2 class="foot-h">Read</h2><ul><li><a href="/blog/">News and guides</a></li><li><a href="/events/">Events</a></li><li><a href="/jobs/">Local jobs</a></li><li><a href="/things-to-do/">Things to do</a></li><li><a href="/directory/?cat=parks">Parks and trails</a></li></ul></div>
       <div><h2 class="foot-h">Find</h2><ul><li><a href="/restaurants/">Restaurants</a></li><li><a href="/directory/?cat=shopping">Shopping</a></li><li><a href="/services/">Local services</a></li><li><a href="/directory/">Full directory</a></li></ul></div>
       <div><h2 class="foot-h">Popular guides</h2><ul><li><a href="/blog/best-restaurants-alpharetta-ga/">Best restaurants</a></li><li><a href="/blog/things-to-do-alpharetta-ga/">Things to do</a></li><li><a href="/blog/moving-to-alpharetta-ga-guide/">Moving to Alpharetta</a></li><li><a href="/blog/best-coffee-shops-alpharetta-ga/">Coffee shops</a></li><li><a href="/avalon/">Avalon guide</a></li><li><a href="/halcyon/">Halcyon guide</a></li></ul></div>
-      <div><h2 class="foot-h">Work with us</h2><ul><li><a href="/add-your-business/">Add your business</a></li><li><a href="/submit-event/">Submit an event</a></li><li><a href="/advertise/">Advertise</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      <div><h2 class="foot-h">Work with us</h2><ul><li><a href="/add-your-business/">Add your business</a></li><li><a href="/jobs/post/">Post a job</a></li><li><a href="/submit-event/">Submit an event</a></li><li><a href="/advertise/">Advertise</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></div>
     </div>
     <div class="legal"><span>&copy; <span id="yr">${new Date().getFullYear()}</span> Alpharetta List. Independent and not affiliated with the City of Alpharetta.</span><span><a href="mailto:hello@alpharettalist.com">hello@alpharettalist.com</a> &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/about/">About</a></span></div>
   </div>
@@ -316,6 +316,28 @@ const EXTRA_KEEP = []; // built pages kept out of the sitemap (noindex)
 const add = (urlPath, html, priority = "0.7", lastmod = BUILD_DATE) => { write(urlPath === "/" ? "index.html" : urlPath.replace(/^\//, "") + "index.html", html); pages.push([urlPath, lastmod, priority]); };
 
 const CAT_TILE_IMG = { restaurants: "types/italian.jpg", "things-to-do": "types/arcade.jpg", parks: "types/trail.jpg", shopping: "types/boutique.jpg", home: "types/hvac.jpg", health: "types/doctor.jpg", beauty: "types/salon.jpg" };
+// ---------- Jobs data (pages are built further down) ----------
+const STRIPE_JOB = "https://buy.stripe.com/eVq14obUN5ymeer2Ws1Fe0w";
+const JOB_CITIES = ["Alpharetta", "Roswell", "Milton", "Johns Creek", "Cumming"];
+const JOB_CITY_TEXT = {
+  "Alpharetta": "Alpharetta is home to big employers like Fiserv, Equifax, ADP, LexisNexis Risk Solutions and Verizon, plus hundreds of restaurants, shops and medical offices around Avalon, downtown and North Point.",
+  "Roswell": "Roswell, just south of Alpharetta, mixes healthcare jobs around Wellstar North Fulton Hospital with restaurants on Canton Street and offices along Holcomb Bridge Road.",
+  "Milton": "Milton, Alpharetta's northern neighbor, has a smaller job base centered on Crabapple shops and restaurants, schools, equestrian businesses and city government.",
+  "Johns Creek": "Johns Creek, east of Alpharetta, is a hub for healthcare around Emory Johns Creek Hospital, tech and life sciences offices in Technology Park, and top-rated schools.",
+  "Cumming": "Cumming, up GA 400 in Forsyth County, has fast-growing healthcare, retail and education employers, including Northside Hospital Forsyth and the Forsyth County school system."
+};
+const jobsData = { jobs: (fs.existsSync(path.join(SRC, "data/jobs.json")) ? json("data/jobs.json") : []).map(j => ({ ...j, evergreen: true, slug: j.slug || slugify(`${j.title} ${j.company} ${j.city}`), posted: j.verified_on || BUILD_DATE, description: [j.summary, j.pay ? "Pay: " + j.pay : ""].filter(Boolean).join("\n") })) };
+const paidJobs = (fs.existsSync(path.join(SRC, "data/jobs-paid.json")) ? json("data/jobs-paid.json") : []).filter(j => !j.expires || j.expires >= todayISO).map(j => ({ ...j, featured: true, slug: j.slug || slugify(`${j.title} ${j.company} ${j.city}`) }));
+const allJobs = [...paidJobs, ...(jobsData.jobs || []).filter(j => !paidJobs.some(p => p.url === j.url))]
+  .filter(j => JOB_CITIES.includes(j.city))
+  .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.posted).localeCompare(String(a.posted)));
+const jobWhen = (j) => j.evergreen ? "Always hiring" : jobAgo(j.posted);
+const jobAgo = (d) => { const days = Math.max(0, Math.round((Date.parse(todayISO) - Date.parse(d)) / 864e5)); return days === 0 ? "Posted today" : days === 1 ? "Posted yesterday" : days < 30 ? `Posted ${days} days ago` : `Posted ${new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`; };
+const jobCard = (j) => `<article class="job${j.featured ? " job-feat" : ""}" data-city="${esc(j.city)}" data-cat="${esc(j.category)}" data-q="${esc((j.title + " " + j.company + " " + j.category + " " + j.department).toLowerCase())}">
+  <div class="job-top"><span class="job-co">${esc(j.company)}</span>${j.featured ? '<span class="pill feat">Featured</span>' : ""}</div>
+  <h3 class="job-t"><a href="/jobs/${j.slug}/">${esc(j.title)}</a></h3>
+  <p class="job-meta"><span>${esc(j.city)}, GA</span>${j.type ? `<span>${esc(j.type)}</span>` : ""}<span>${esc(j.category)}</span><span>${jobWhen(j)}</span></p>
+</article>`;
 // ---------- Home ----------
 {
   const featured = places.filter(p => p.featured).slice(0, 9);
@@ -340,7 +362,7 @@ const CAT_TILE_IMG = { restaurants: "types/italian.jpg", "things-to-do": "types/
   <div class="m-chips"><a class="hot" href="/events/">This weekend</a><a href="/restaurants/">Restaurants</a>${season.length ? `<a href="/blog/${season[0].slug}/">Holiday events</a>` : ""}<a href="/avalon/">Avalon</a><a href="/halcyon/">Halcyon</a><a href="/things-to-do/">Things to do</a><a href="/services/">Home services</a></div>
 </div></section>
 
-<nav class="m-jump" aria-label="On this page"><div class="wrap"><a href="#events">This week</a><a href="#directory">Directory</a><a href="#areas">Areas</a><a href="#featured">Featured</a><a href="#news">News</a><a href="/events/">Events calendar</a><a href="/add-your-business/">Add your business</a></div></nav>
+<nav class="m-jump" aria-label="On this page"><div class="wrap"><a href="#events">This week</a><a href="#directory">Directory</a><a href="#areas">Areas</a><a href="#featured">Featured</a><a href="/jobs/">Jobs</a><a href="#news">News</a><a href="/events/">Events calendar</a><a href="/add-your-business/">Add your business</a></div></nav>
 
 ${events.length ? `<section class="m-sec" id="events"><div class="wrap"><div class="m-head"><h2>Happening this week</h2><a href="/events/">All events</a></div><div class="m-row">${events.slice(0, 4).map(evCard).join("")}</div></div></section>` : ""}
 
@@ -355,6 +377,8 @@ ${events.length ? `<section class="m-sec" id="events"><div class="wrap"><div cla
 <section class="m-sec alt" id="featured"><div class="wrap"><div class="m-head"><h2>Featured local businesses</h2><a href="/advertise/#featured-spots">Get Featured</a></div>
   <div class="m-row">${paid.slice(0, 4).map(p => `<a class="m-fc paid" href="/places/${p.slug}/">${p.photos && p.photos[0] ? `<img src="${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">` : ""}<span class="bd">&#9733; Featured customer</span><strong>${esc(p.name)}</strong><span>${esc(p.type)} &middot; ${esc(p.area || "Alpharetta")}</span></a>`).join("")}${Array.from({ length: Math.max(0, 4 - paid.length) }, () => `<a class="m-fc you" href="/advertise/#featured-spots"><span class="you-plus" aria-hidden="true">+</span><span class="bd">Open spot</span><strong>Your business here</strong><span class="you-sub">Be the first name locals see</span><ul class="you-perks"><li>Top of your category</li><li>Photos and logo</li><li>Link to your website</li></ul><em>Claim this spot &middot; $19/mo</em></a>`).join("")}</div>
 </div></section>
+
+${allJobs.length ? `<section class="m-sec" id="jobs"><div class="wrap"><div class="m-head"><h2>Hiring now in Alpharetta</h2><a href="/jobs/">See the job board</a></div><p class="m-sub">A helping hand for neighbors looking for work close to home, with openings from local businesses and employers that are always hiring.</p><div class="jobs-list jobs-home">${allJobs.slice(0, 6).map(jobCard).join("")}</div><div class="jobs-home-cta"><a class="btn btn-primary" href="/jobs/">Browse all jobs</a><a class="btn btn-gold-ghost" href="/jobs/post/">Hiring? Post a job</a></div></div></section>` : ""}
 
 <section class="m-sec" id="news"><div class="wrap"><div class="m-head"><h2>Latest from Alpharetta</h2><a href="/blog/">All news and guides</a></div>
   <div class="m-news"><a class="m-ld" href="/blog/${hLead.slug}/"><div class="ph">${coverImg(hLead, false)}</div><div class="tg">${esc(hLead.category)}</div><h3>${esc(hLead.h1)}</h3><p>${esc(hLead.description)}</p></a>
@@ -1109,6 +1133,154 @@ formPage({
   add("/advertise/", layout({ title: "Advertise on Alpharetta List | Sponsor the Alpharetta, GA Directory", description: "Sponsor the Alpharetta List directory and reach people searching for Alpharetta, Georgia restaurants, businesses, services and events. Email us for rates.", urlPath: "/advertise/", body, jsonld: ld }), "0.6");
 }
 
+// ---------- Jobs board: free community job listings pulled from employers' official job feeds, plus $19/month posts ----------
+const jobCats = [...new Set(allJobs.map(j => j.category))].sort((a, b) => allJobs.filter(j => j.category === b).length - allJobs.filter(j => j.category === a).length);
+const jobPostSide = `<div class="info-card job-cta"><strong>Hiring in Alpharetta?</strong><p>Put your opening in front of locals looking for work close to home. Featured job posts sit at the top of the board and your city and category pages.</p><a class="btn btn-primary" href="/jobs/post/">Post a job for $19/month</a><p class="hint" style="margin-top:10px">Cancel anytime. Most posts go live within a day.</p></div>`;
+const jobsIntroNote = `<p class="hint">Every listing links to the employer's own careers page or application, so you always apply directly with them. Local businesses post their own openings here too. We never charge job seekers.</p>`;
+const JOB_DISCLAIMER = `<div class="job-disclaimer"><strong>About this job board</strong><p>Alpharetta List is an independent community guide, not an employer, staffing agency or recruiter. We don't make hiring decisions, and we can't promise that any job is still open or that details like pay and schedule haven't changed. Always confirm the details with the employer before you apply or accept an offer. Employers are responsible for their own posts and for following equal employment opportunity laws.</p><p><strong>Stay safe:</strong> real employers never ask you to pay to apply, buy equipment up front, cash a check for them or share your Social Security or bank details before a real offer. If a post looks wrong, <a href="mailto:hello@alpharettalist.com?subject=Report%20a%20job%20post">tell us</a> and we'll take a look within one business day.</p></div>`;
+const jobList = (list, empty) => list.length ? `<div class="jobs-list" id="jobs-list">${list.map(jobCard).join("")}</div>` : `<p class="empty">${empty}</p>`;
+const JOB_FAQ = [
+  { q: "Where do these job listings come from?", a: "Local businesses post their openings directly, and we add a handful of big local employers that are always hiring, like schools, hospitals and grocery stores in Alpharetta, Roswell, Milton, Johns Creek and Cumming. Every listing links to the employer's own careers page or application, and you apply with them directly." },
+  { q: "Does it cost anything to apply?", a: "No. The Alpharetta List job board is free for job seekers, always. We never ask job seekers for payment or personal information." },
+  { q: "How often is the job board updated?", a: "New posts from local businesses go up as they come in, usually within one business day, and we check our always-hiring listings regularly so every link still leads to real openings." },
+  { q: "How can my business post a job?", a: "Local businesses can post a Featured job for $19 a month. Featured jobs are pinned to the top of the board and your city and category pages, and link straight to your application page or email." }
+];
+const salaryLD = (t) => { if (!t) return null; const m = String(t).replace(/,/g, "").match(/\$?(\d+(?:\.\d+)?)(?:\s*[-–to]+\s*\$?(\d+(?:\.\d+)?))?\s*(?:\/|per|an?)\s*(hour|hr|year|yr|annually|week|month)/i); if (!m) return null; const unit = /h/i.test(m[3]) ? "HOUR" : /w/i.test(m[3]) ? "WEEK" : /mo/i.test(m[3]) ? "MONTH" : "YEAR"; return { "@type": "MonetaryAmount", currency: "USD", value: { "@type": "QuantitativeValue", ...(m[2] ? { minValue: +m[1], maxValue: +m[2] } : { value: +m[1] }), unitText: unit } }; };
+const faqSection = (faqs) => `<section class="pl-section"><h2>Frequently asked questions</h2><div class="faq" style="margin-top:0">${faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div></section>`;
+const faqLD = (faqs) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
+
+{
+  // Hub
+  {
+    const urlPath = "/jobs/";
+    const crumbs = [["Home", "/"], ["Jobs", urlPath]];
+    const cityCounts = JOB_CITIES.map(c => [c, allJobs.filter(j => j.city === c).length]).filter(x => x[1]);
+    const body = pageHead(crumbs, "Jobs in Alpharetta, GA", `Local openings in Alpharetta, Roswell, Milton, Johns Creek and Cumming. Free for job seekers, always.`, "", "/assets/covers/area-downtown-alpharetta.jpg") + `
+<section class="wrap body-grid">
+  <div>
+    <p class="lede" style="margin-top:0">Looking for work close to home? We built this job board as a helping hand for our neighbors. It gathers openings from local businesses and big employers that are always hiring, so you can skip the 45-minute commute down GA 400. Browse by city or field, click a job to learn more, and apply directly with the employer.</p>
+    <div class="jobs-filter">
+      <input type="search" id="jobs-q" placeholder="Search job title or company" aria-label="Search jobs">
+      <select id="jobs-city" aria-label="City"><option value="">All cities</option>${cityCounts.map(([c, n]) => `<option>${esc(c)}</option>`).join("")}</select>
+      <select id="jobs-cat" aria-label="Field"><option value="">All fields</option>${jobCats.map(c => `<option>${esc(c)}</option>`).join("")}</select>
+    </div>
+    <p class="jobs-count" id="jobs-count">${allJobs.length} jobs</p>
+    ${jobList(allJobs, "No openings right now. Check back soon.")}
+    ${jobsIntroNote}
+    <h2>Browse jobs by city</h2>
+    <div class="chip-row">${cityCounts.map(([c, n]) => `<a class="chip" href="/jobs/${slugify(c)}/">Jobs in ${esc(c)} <b>${n}</b></a>`).join("")}</div>
+    <h2>Browse jobs by field</h2>
+    <div class="chip-row">${jobCats.filter(c => c !== "Other").map(c => `<a class="chip" href="/jobs/field/${slugify(c)}/">${esc(c)} <b>${allJobs.filter(j => j.category === c).length}</b></a>`).join("")}</div>
+    ${faqSection(JOB_FAQ)}
+    ${JOB_DISCLAIMER}
+  </div>
+  <aside><div class="sticky-rail">${jobPostSide}<div class="info-card"><strong>Job hunting tips</strong><ul class="tips"><li>Apply on the employer's own site, never through a stranger's link</li><li>Real employers never ask you to pay to apply</li><li>Search by your city to keep your commute short</li></ul></div></div></aside>
+</section>`;
+    const ld = [crumbsLD(crumbs), faqLD(JOB_FAQ), { "@context": "https://schema.org", "@type": "ItemList", name: "Jobs in Alpharetta, GA", itemListElement: allJobs.slice(0, 50).map((j, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/jobs/${j.slug}/`, name: j.title })) }];
+    add(urlPath, layout({ title: `Jobs in Alpharetta, GA: Local Job Board | Alpharetta List`, description: `Find jobs in Alpharetta, Roswell, Milton, Johns Creek and Cumming, GA from local businesses and employers that are always hiring. Free for job seekers; apply directly with the employer.`, urlPath, body, jsonld: ld }), "0.9");
+  }
+  // City pages
+  JOB_CITIES.forEach(c => {
+    const list = allJobs.filter(j => j.city === c); if (!list.length) return;
+    const urlPath = `/jobs/${slugify(c)}/`; const crumbs = [["Home", "/"], ["Jobs", "/jobs/"], [c, urlPath]];
+    const cats = [...new Set(list.map(j => j.category))];
+    const faqs = [{ q: `Who is hiring in ${c}, GA right now?`, a: `Employers with openings in ${c} on our board include ${[...new Set(list.map(j => j.company))].slice(0, 8).join(", ")}. Local businesses add new posts all the time.` }, ...JOB_FAQ.slice(0, 2)];
+    const body = pageHead(crumbs, `Jobs in ${c}, GA`, `Local job openings in ${c}, Georgia, from area businesses and big employers that are always hiring.`) + `
+<section class="wrap body-grid"><div>
+  <p class="lede" style="margin-top:0">${JOB_CITY_TEXT[c]} Here's every opening in ${c} on our board. Apply directly with each employer.</p>
+  ${jobList(list, "")}
+  ${jobsIntroNote}
+  <h2>More local jobs</h2><div class="chip-row">${JOB_CITIES.filter(x => x !== c && allJobs.some(j => j.city === x)).map(x => `<a class="chip" href="/jobs/${slugify(x)}/">Jobs in ${esc(x)}</a>`).join("")}<a class="chip" href="/jobs/">All jobs</a></div>
+  ${faqSection(faqs)}
+  ${JOB_DISCLAIMER}
+</div><aside><div class="sticky-rail">${jobPostSide}<div class="info-card"><strong>Fields hiring in ${esc(c)}</strong><ul class="tips">${cats.slice(0, 8).map(x => `<li><a href="/jobs/field/${slugify(x)}/">${esc(x)}</a></li>`).join("")}</ul></div></div></aside></section>`;
+    add(urlPath, layout({ title: `Jobs in ${c}, GA | Alpharetta List Job Board`, description: `Find jobs in ${c}, Georgia from local businesses and employers that are always hiring. Free for job seekers; apply directly with the employer.`, urlPath, body, jsonld: [crumbsLD(crumbs), faqLD(faqs)] }), "0.8");
+  });
+  // Field pages
+  jobCats.filter(c => c !== "Other").forEach(cat => {
+    const list = allJobs.filter(j => j.category === cat); if (list.length < 2) return;
+    const urlPath = `/jobs/field/${slugify(cat)}/`; const crumbs = [["Home", "/"], ["Jobs", "/jobs/"], [cat, urlPath]];
+    const body = pageHead(crumbs, `${cat} jobs in Alpharetta, GA`, `${cat} openings in Alpharetta and nearby Roswell, Milton, Johns Creek and Cumming.`) + `
+<section class="wrap body-grid"><div>
+  ${jobList(list, "")}
+  ${jobsIntroNote}
+  <h2>Other fields</h2><div class="chip-row">${jobCats.filter(x => x !== cat && x !== "Other").map(x => `<a class="chip" href="/jobs/field/${slugify(x)}/">${esc(x)}</a>`).join("")}</div>
+  ${JOB_DISCLAIMER}
+</div><aside><div class="sticky-rail">${jobPostSide}</div></aside></section>`;
+    add(urlPath, layout({ title: `${cat} Jobs in Alpharetta, GA | Alpharetta List Job Board`, description: `${cat} jobs in Alpharetta, Roswell, Milton, Johns Creek and Cumming, GA from local employers. Free for job seekers; apply directly with the employer.`, urlPath, body, jsonld: [crumbsLD(crumbs)] }), "0.7");
+  });
+  // Job detail pages with JobPosting schema
+  allJobs.forEach(j => {
+    const urlPath = `/jobs/${j.slug}/`; const crumbs = [["Home", "/"], ["Jobs", "/jobs/"], [j.city, `/jobs/${slugify(j.city)}/`], [j.title, urlPath]];
+    const desc = String(j.description || "").trim();
+    const paras = desc ? desc.split(/\n{1,}/).map(s => s.trim()).filter(Boolean).slice(0, 40) : [];
+    const similar = allJobs.filter(x => x.slug !== j.slug && (x.category === j.category || x.company === j.company)).slice(0, 6);
+    const placeLink = places.find(p => p.name.toLowerCase() === String(j.company).toLowerCase());
+    const valid = new Date(Date.parse(j.posted) + 60 * 864e5).toISOString().slice(0, 10);
+    const ld = { "@context": "https://schema.org", "@type": "JobPosting", title: j.title, description: paras.length ? paras.map(p => `<p>${esc(p)}</p>`).join("") : `<p>${esc(j.title)} at ${esc(j.company)} in ${esc(j.city)}, GA.</p>`, datePosted: j.posted, validThrough: valid + "T23:59:59-05:00", hiringOrganization: { "@type": "Organization", name: j.company, ...(j.website ? { sameAs: j.website } : {}) }, jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: j.city, addressRegion: "GA", addressCountry: "US" } }, directApply: false, ...(salaryLD(j.salary || j.pay) ? { baseSalary: salaryLD(j.salary || j.pay) } : {}), ...(j.type ? { employmentType: /part/i.test(j.type) ? "PART_TIME" : /contract|temp/i.test(j.type) ? "CONTRACTOR" : /intern/i.test(j.type) ? "INTERN" : "FULL_TIME" } : {}) };
+    const body = pageHead(crumbs, j.title, `${esc(j.company)} · ${esc(j.city)}, GA${j.type ? " · " + esc(j.type) : ""}`, `<p class="job-head-meta">${jobWhen(j)} &middot; ${esc(j.category)}</p>`) + `
+<section class="wrap body-grid"><div>
+  <div class="job-apply-box"><div><strong>${esc(j.title)}</strong><span>${esc(j.company)}${placeLink ? ` &middot; <a href="/places/${placeLink.slug}/">See their listing</a>` : ""}</span></div><a class="btn btn-primary" href="${esc(j.url)}" rel="nofollow noopener" target="_blank">${j.evergreen ? "See openings" : "Apply"} on ${esc(j.company)}'s site</a></div>
+  ${j.salary ? `<p><strong>Pay:</strong> ${esc(j.salary)}</p>` : ""}
+  <div class="job-desc">${paras.length ? paras.map(p => p.startsWith("• ") ? `<p class="job-li">${esc(p.slice(2))}</p>` : `<p>${esc(p)}</p>`).join("") : `<p>See the full job description and requirements on ${esc(j.company)}'s site.</p>`}</div>
+  <p class="hint">${j.evergreen ? `Summary written by Alpharetta List from ${esc(j.company)}'s careers page (checked ${esc(j.verified_on || j.posted)}). Openings change, so see their site for current positions.` : `Posted by ${esc(j.company)}.`} Alpharetta List isn't the employer and never charges job seekers.</p>${j.how_to_apply ? `<p><strong>How to apply:</strong> ${esc(j.how_to_apply)}</p>` : ""}
+  <p><a class="btn btn-primary" href="${esc(j.url)}" rel="nofollow noopener" target="_blank">Apply now</a></p>
+  <p class="hint"><a href="mailto:hello@alpharettalist.com?subject=${encodeURIComponent("Report a job post: " + j.title + " at " + j.company)}">Report this job</a> if it's filled, wrong or looks suspicious.</p>
+  ${similar.length ? `<h2>Similar jobs nearby</h2>${jobList(similar, "")}` : ""}
+  ${JOB_DISCLAIMER}
+</div><aside><div class="sticky-rail"><div class="info-card"><strong>More jobs</strong><ul class="tips"><li><a href="/jobs/${slugify(j.city)}/">All jobs in ${esc(j.city)}</a></li><li><a href="/jobs/field/${slugify(j.category)}/">${esc(j.category)} jobs</a></li><li><a href="/jobs/">The full job board</a></li></ul></div>${jobPostSide}</div></aside></section>`;
+    add(urlPath, layout({ title: `${j.title} at ${j.company} in ${j.city}, GA | Alpharetta Jobs`, description: (j.evergreen ? `${j.company} is hiring ${j.title.toLowerCase()} in ${j.city}, GA on an ongoing basis. See what the role involves and how to apply directly with the employer.` : `${j.company} is hiring a ${j.title} in ${j.city}, GA. See details and apply directly with the employer.`).slice(0, 300), urlPath, body, jsonld: j.evergreen ? [crumbsLD(crumbs)] : [crumbsLD(crumbs), ld] }), "0.5", j.posted || BUILD_DATE);
+  });
+}
+// Post a job (sales page) and setup form (after Stripe checkout)
+{
+  const urlPath = "/jobs/post/"; const crumbs = [["Home", "/"], ["Jobs", "/jobs/"], ["Post a job", urlPath]];
+  const faqs = [
+    { q: "How much does it cost to post a job?", a: "A Featured job post is $19 a month, and you can cancel anytime. You can list one opening, or send us a few openings from the same business, and we'll keep them up while your subscription is active." },
+    { q: "How fast does my job go live?", a: "Most job posts go live within one business day after you check out and send us the details." },
+    { q: "Where does my job show up?", a: "Featured jobs are pinned at the top of the Alpharetta job board and your city and field pages, get their own job page that Google can show in job search, and link straight to your application page or email." },
+    { q: "What kinds of jobs can I post?", a: "Real openings at businesses in or near Alpharetta, Roswell, Milton, Johns Creek and Cumming: full-time, part-time, seasonal and internships. No commission-only schemes, MLMs or jobs that charge applicants." }
+  ];
+  const body = pageHead(crumbs, "Post a job in Alpharetta", "Reach locals looking for work close to home. Featured job posts are $19 a month.") + `
+<section class="wrap body-grid"><div>
+  <p class="lede" style="margin-top:0">Hiring for your restaurant, shop, office or practice? The Alpharetta List job board helps neighbors find work right here in north Fulton and Forsyth. Post your opening and it lands in front of people who already live nearby.</p>
+  <div class="plan-card job-plan"><div class="plan-price">$19<span>/month</span></div><ul class="spot-list"><li>Pinned at the top of the job board, plus your city and field pages</li><li>Your own job page, set up for Google job search</li><li>Direct link to your application page or email</li><li>Your business name and logo on the post</li><li>Cancel anytime</li></ul><a class="btn btn-primary plan-btn" href="${STRIPE_JOB}" rel="noopener">Post a job for $19/month</a><p class="hint">After checkout you'll land on a short form for your job details.</p></div>
+  <h2>How it works</h2><ul class="tips"><li><strong>Check out</strong> securely with Stripe ($19/month).</li><li><strong>Send your job details</strong> on the next page: title, pay, schedule, description and how to apply.</li><li><strong>We publish it</strong>, usually within one business day, and email you the link.</li></ul>
+  <h2 id="posting-guidelines">Posting guidelines</h2>
+  <ul class="tips"><li>One real, open position per post, at a business in or near Alpharetta, Roswell, Milton, Johns Creek or Cumming.</li><li>Include the pay or pay range when you can. Posts with pay get far more clicks.</li><li>No commission-only or "be your own boss" offers, MLMs, adult work, or anything that asks applicants to pay, buy products or share bank details.</li><li>Your post must follow federal and Georgia equal employment opportunity laws. No preferences based on race, color, religion, sex, national origin, age, disability or other protected traits.</li><li>We may edit posts for length and clarity, and we can decline or remove any post that doesn't fit these guidelines. If we decline a post before it goes live, we refund you.</li></ul>
+  <h2>Billing</h2>
+  <p>Job posts are $19 a month, billed through Stripe. Your post stays up while your subscription is active. Filled the role? Email us and we'll swap in a new opening or take the post down, and you can cancel anytime so you aren't billed again. We don't offer partial-month refunds after a post has gone live.</p>
+  ${faqSection(faqs)}
+</div><aside><div class="sticky-rail"><div class="info-card"><strong>Already have a Featured listing?</strong><p>Featured businesses can add a job post too. Mention your listing on the form and we'll link the two.</p></div></div></aside></section>`;
+  add(urlPath, layout({ title: "Post a Job in Alpharetta, GA ($19/month) | Alpharetta List", description: "Post your job opening on the Alpharetta List job board for $19 a month. Reach locals in Alpharetta, Roswell, Milton, Johns Creek and Cumming looking for work close to home.", urlPath, body, jsonld: [crumbsLD(crumbs), faqLD(faqs), { "@context": "https://schema.org", "@type": "Product", name: "Featured job post", description: "A Featured job post on the Alpharetta List job board", offers: { "@type": "Offer", price: "19.00", priceCurrency: "USD", url: STRIPE_JOB, availability: "https://schema.org/InStock" } }] }), "0.6");
+}
+{
+  const urlPath = "/jobs/post/setup/";
+  const body = pageHead([["Home", "/"], ["Jobs", "/jobs/"], ["Job details", urlPath]], "Send us your job details", "Thanks for posting with Alpharetta List! Fill this out and we'll publish your job, usually within one business day.") + `
+<section class="wrap body-grid"><div>
+  <div class="setup-paid" id="job-paid" hidden><strong>Payment received.</strong> Keep this page open until you hit submit.</div>
+  <div class="setup-unpaid" id="job-unpaid" hidden>Haven't checked out yet? <a href="${STRIPE_JOB}">Post a job for $19/month</a> first, then come back here.</div>
+  <form class="form biz-form" data-wl-form="Job" id="job-form" data-success="Thanks! We'll review your job post and publish it within one business day, then email you the link.">
+    <div class="row"><label>Job title *<input name="job_title" required maxlength="120"></label><label>Business name *<input name="business_name" required maxlength="120"></label></div>
+    <div class="row"><label>City *<select name="city" required>${JOB_CITIES.map(c => `<option>${c}</option>`).join("")}<option>Other nearby city</option></select></label><label>Street address <span class="hint">Where the work happens</span><input name="address" maxlength="200"></label></div>
+    <div class="row"><label>Job type *<select name="job_type" required><option>Full-time</option><option>Part-time</option><option>Seasonal</option><option>Contract</option><option>Internship</option></select></label><label>Pay <span class="hint">e.g. $18-22/hour or $65,000/year</span><input name="pay" maxlength="80"></label></div>
+    <label>Job description * <span class="hint">Duties, schedule, requirements and perks</span><textarea name="description" rows="9" required minlength="200" maxlength="6000"></textarea></label>
+    <div class="row"><label>How to apply: link <span class="hint">Your application page</span><input name="apply_url" type="url" placeholder="https://"></label><label>Or apply by email<input name="apply_email" type="email"></label></div>
+    <div class="row"><label>Your website<input name="website" type="url" placeholder="https://"></label><label>Logo link <span class="hint">Optional, or email it to us</span><input name="logo_url" type="url" placeholder="https://"></label></div>
+    <label>Anything else? <span class="hint">More openings, a start date, or your Featured listing</span><textarea name="notes" rows="3" maxlength="1500"></textarea></label>
+    <h3 class="setup-h">Your contact info <span class="hint">Never published</span></h3>
+    <div class="row"><label>Your name *<input name="contact_name" required autocomplete="name"></label><label>Email you used at checkout *<input name="email" type="email" required autocomplete="email"></label></div>
+    <label class="check"><input type="checkbox" name="agree" value="yes" required> This is a real, open position, and it follows the <a href="/jobs/post/#posting-guidelines" target="_blank">posting guidelines</a> and equal employment opportunity laws.</label>
+    <input type="hidden" name="session_id" id="job-session">
+    ${hp}
+    <button class="btn btn-primary" type="submit">Submit my job post</button>
+    <p class="status" role="status"></p>
+  </form>
+</div><aside><div class="sticky-rail"><div class="info-card"><strong>What happens next</strong><ul class="tips"><li>We review your post for basic quality</li><li>It goes live, usually within one business day</li><li>We email you the link</li><li>Need a change? Email <a href="mailto:hello@alpharettalist.com">hello@alpharettalist.com</a></li></ul></div></div></aside></section>
+<script>(function(){var s=new URLSearchParams(location.search).get("session_id")||"";document.getElementById("job-session").value=s;document.getElementById(s?"job-paid":"job-unpaid").hidden=false;})();</script>`;
+  write("jobs/post/setup/index.html", layout({ title: "Job Post Details | Alpharetta List", description: "Send your job details for your Alpharetta List job post.", urlPath, body, noindex: true })); EXTRA_KEEP.push("jobs/post/setup/index.html");
+}
+
 // ---------- About, contact, terms, privacy, 404 ----------
 {
   const crumbs = [["Home", "/"], ["About", "/about/"]];
@@ -1221,6 +1393,7 @@ write(".nojekyll", "");
   SERVICE_PAGES.forEach(sp => { if (fs.existsSync(path.join(OUT, "services", sp.slug, "index.html"))) idx.push([sp.noun, `/services/${sp.slug}/`, "Local services", sp.blurb || ""]); });
   events.forEach(e => idx.push([e.title, `/events/#${e.slug}`, "Event \u00b7 " + new Date(e.start + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), e.venue || ""]));
   [...posts].sort((x, y) => y.published.localeCompare(x.published)).forEach(p => idx.push([p.h1, `/blog/${p.slug}/`, "Guide", p.category || ""]));
+  if (typeof allJobs !== "undefined" && allJobs.length) { idx.push(["Jobs in Alpharetta", "/jobs/", `Jobs \u00b7 ${allJobs.length} openings`, "jobs hiring careers work employment"]); JOB_CITIES.forEach(c => { if (allJobs.some(j => j.city === c)) idx.push([`Jobs in ${c}`, `/jobs/${slugify(c)}/`, "Jobs", "hiring careers"]); }); }
   places.forEach(p => idx.push([p.name, `/places/${p.slug}/`, [p.type, areaName(p.area)].filter(Boolean).join(" \u00b7 "), ""]));
   write("assets/search.json", JSON.stringify(idx));
 }

@@ -306,3 +306,16 @@
   box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
 })();
+
+// Jobs board filters
+(function(){
+  var q = document.getElementById("jobs-q"); if (!q) return;
+  var city = document.getElementById("jobs-city"), cat = document.getElementById("jobs-cat"), count = document.getElementById("jobs-count");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#jobs-list .job"));
+  var run = function(){
+    var t = q.value.trim().toLowerCase(), c = city.value, k = cat.value, n = 0;
+    cards.forEach(function(el){ var ok = (!t || el.dataset.q.indexOf(t) > -1) && (!c || el.dataset.city === c) && (!k || el.dataset.cat === k); el.hidden = !ok; if (ok) n++; });
+    count.textContent = n + (n === 1 ? " job" : " jobs");
+  };
+  [q, city, cat].forEach(function(el){ el.addEventListener("input", run); el.addEventListener("change", run); });
+})();

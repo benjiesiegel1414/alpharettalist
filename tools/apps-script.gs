@@ -21,6 +21,7 @@ var NOTIFY_EMAIL_DEFAULT = "heydividendbusiness@gmail.com";
 var HEADERS = {
   Businesses: ["timestamp", "approved", "review_notes", "business_name", "category", "subcategory", "address", "phone", "website", "hours", "description", "contact_name", "email", "page"],
   Featured: ["timestamp", "approved", "review_notes", "plan", "session_id", "business_name", "category", "subcategory", "address", "phone", "website", "hours", "description", "deals", "booking_url", "facebook", "instagram", "mention_in", "existing_listing", "contact_name", "email", "logo_id", "photo_ids", "page"],
+  Job: ["timestamp", "approved", "review_notes", "session_id", "job_title", "business_name", "city", "address", "job_type", "pay", "description", "apply_url", "apply_email", "website", "logo_url", "notes", "contact_name", "email", "agree", "page"],
   Events: ["timestamp", "approved", "review_notes", "event_name", "start_date", "end_date", "start_time", "venue", "address", "link", "description", "email", "page"]
 };
 // Service area: roughly 50 miles around Alpharetta (metro Atlanta and north Georgia), matched by ZIP code prefix.
@@ -83,7 +84,7 @@ function doPost(e) {
       delete p.logo; delete p.photos;
     }
 
-    var verdict = tab === "Featured" ? checkFeatured_(p, sh, header) : tab === "Businesses" ? checkBusiness_(p, sh, header) : tab === "Events" ? checkEvent_(p) : { decision: "review", notes: "Other form" };
+    var verdict = tab === "Featured" ? checkFeatured_(p, sh, header) : tab === "Businesses" ? checkBusiness_(p, sh, header) : tab === "Events" ? checkEvent_(p) : tab === "Job" ? { decision: "review", notes: p.session_id ? "Paid checkout " + p.session_id : "No Stripe session; check payment" } : { decision: "review", notes: "Other form" };
     var row = header.map(function (h) {
       if (h === "timestamp") return new Date();
       if (h === "approved") return verdict.decision;
@@ -184,7 +185,8 @@ function photoFolder_() {
 
 function notify_(tab, p, v) {
   var to = PropertiesService.getScriptProperties().getProperty("NOTIFY_EMAIL") || NOTIFY_EMAIL_DEFAULT;
-  var subject = tab === "Featured" ? "New FEATURED listing (" + (p.plan || "") + "): " + (p.business_name || "") + (v.decision === "yes" ? " [auto-approved, live within the hour]" : " [needs review]")
+  var subject = tab === "Job" ? "New JOB POST ($19/mo): " + (p.job_title || "") + " at " + (p.business_name || "") + " [publish within 1 business day]"
+    : tab === "Featured" ? "New FEATURED listing (" + (p.plan || "") + "): " + (p.business_name || "") + (v.decision === "yes" ? " [auto-approved, live within the hour]" : " [needs review]")
     : "AlpharettaList " + tab + ": " + (p.business_name || p.event_name || "") + " [" + v.decision + "]";
   var lines = ["Status: " + v.decision, "Notes: " + v.notes, ""];
   Object.keys(p).forEach(function (k) { if (k !== "form_type") lines.push(k + ": " + p[k]); });
