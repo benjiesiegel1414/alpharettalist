@@ -1003,7 +1003,7 @@ const bizCoreFields = (descHint, minWords) => `
     description: "List your Alpharetta, GA business free, or get Featured from $19/month ($49 lifetime founding price): top placement, logo, 10 photos, booking button and guide mentions.",
     urlPath, body,
     jsonld: [crumbsLD(crumbs), { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
-      { "@context": "https://schema.org", "@type": "Product", name: "Alpharetta List Featured Listing", description: "Featured business listing on AlpharettaList.com", brand: { "@type": "Brand", name: "Alpharetta List" },
+      { "@context": "https://schema.org", "@type": "Service", name: "Alpharetta List Featured Listing", serviceType: "Local business advertising", description: "Featured business listing on AlpharettaList.com", provider: { "@type": "Organization", name: "Alpharetta List", url: SITE + "/" }, areaServed: { "@type": "City", name: "Alpharetta, GA" },
         offers: [{ "@type": "Offer", price: "19.00", priceCurrency: "USD", url: STRIPE_MONTHLY, availability: "https://schema.org/InStock" }, { "@type": "Offer", price: "49.00", priceCurrency: "USD", url: STRIPE_LIFETIME, availability: "https://schema.org/InStock" }] }]
   }), "0.8");
 }
@@ -1258,7 +1258,7 @@ const faqLD = (faqs) => ({ "@context": "https://schema.org", "@type": "FAQPage",
   <p>Job posts are $19 a month, billed through Stripe. Your post stays up while your subscription is active. Filled the role? Email us and we'll swap in a new opening or take the post down, and you can cancel anytime so you aren't billed again. We don't offer partial-month refunds after a post has gone live.</p>
   ${faqSection(faqs)}
 </div><aside><div class="sticky-rail"><div class="info-card"><strong>Already have a Featured listing?</strong><p>Featured businesses can add a job post too. Mention your listing on the form and we'll link the two.</p></div></div></aside></section>`;
-  add(urlPath, layout({ title: "Post a Job in Alpharetta, GA ($19/month) | Alpharetta List", description: "Post your job opening on the Alpharetta List job board for $19 a month. Reach locals in Alpharetta, Roswell, Milton, Johns Creek and Cumming looking for work close to home.", urlPath, body, jsonld: [crumbsLD(crumbs), faqLD(faqs), { "@context": "https://schema.org", "@type": "Product", name: "Featured job post", description: "A Featured job post on the Alpharetta List job board", offers: { "@type": "Offer", price: "19.00", priceCurrency: "USD", url: STRIPE_JOB, availability: "https://schema.org/InStock" } }] }), "0.6");
+  add(urlPath, layout({ title: "Post a Job in Alpharetta, GA ($19/month) | Alpharetta List", description: "Post your job opening on the Alpharetta List job board for $19 a month. Reach locals in Alpharetta, Roswell, Milton, Johns Creek and Cumming looking for work close to home.", urlPath, body, jsonld: [crumbsLD(crumbs), faqLD(faqs), { "@context": "https://schema.org", "@type": "Service", name: "Featured job post", serviceType: "Job advertising", description: "A Featured job post on the Alpharetta List job board", provider: { "@type": "Organization", name: "Alpharetta List", url: SITE + "/" }, areaServed: { "@type": "City", name: "Alpharetta, GA" }, offers: { "@type": "Offer", price: "19.00", priceCurrency: "USD", url: STRIPE_JOB, availability: "https://schema.org/InStock" } }] }), "0.6");
 }
 {
   const urlPath = "/jobs/post/setup/";
