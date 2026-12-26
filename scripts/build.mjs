@@ -333,9 +333,10 @@ const allJobs = [...paidJobs, ...(jobsData.jobs || []).filter(j => !paidJobs.som
   .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.posted).localeCompare(String(a.posted)));
 const jobWhen = (j) => j.evergreen ? "Always hiring" : jobAgo(j.posted);
 const jobAgo = (d) => { const days = Math.max(0, Math.round((Date.parse(todayISO) - Date.parse(d)) / 864e5)); return days === 0 ? "Posted today" : days === 1 ? "Posted yesterday" : days < 30 ? `Posted ${days} days ago` : `Posted ${new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`; };
-const jobCard = (j) => `<article class="job${j.featured ? " job-feat" : ""}" data-city="${esc(j.city)}" data-cat="${esc(j.category)}" data-q="${esc((j.title + " " + j.company + " " + j.category + " " + j.department).toLowerCase())}">
+const jobCard = (j) => `<article class="job${j.featured ? " job-feat" : ""}" data-city="${esc(j.city)}" data-cat="${esc(j.category)}" data-q="${esc((j.title + " " + (j.more_roles || []).map(r => r.title).join(" ") + " " + j.company + " " + j.category + " " + j.department).toLowerCase())}">
   <div class="job-top"><span class="job-co">${esc(j.company)}</span>${j.featured ? '<span class="pill feat">Featured</span>' : ""}</div>
-  <h3 class="job-t"><a href="/jobs/${j.slug}/">${esc(j.title)}</a></h3>
+  <h3 class="job-t"><a href="/jobs/${j.slug}/">${esc(j.title)}</a></h3>${(j.more_roles || []).length ? `
+  <p class="job-also">Also hiring: ${j.more_roles.map(r => esc(r.title)).join(", ")}</p>` : ""}
   <p class="job-meta"><span>${esc(j.city)}, GA</span>${j.type ? `<span>${esc(j.type)}</span>` : ""}<span>${esc(j.category)}</span><span>${jobWhen(j)}</span></p>
 </article>`;
 // ---------- Home ----------
@@ -1221,10 +1222,15 @@ const faqLD = (faqs) => ({ "@context": "https://schema.org", "@type": "FAQPage",
     const body = pageHead(crumbs, j.title, `${esc(j.company)} · ${esc(j.city)}, GA${j.type ? " · " + esc(j.type) : ""}`, `<p class="job-head-meta">${jobWhen(j)} &middot; ${esc(j.category)}</p>`) + `
 <section class="wrap body-grid"><div>
   <div class="job-apply-box"><div><strong>${esc(j.title)}</strong><span>${esc(j.company)}${placeLink ? ` &middot; <a href="/places/${placeLink.slug}/">See their listing</a>` : ""}</span></div><a class="btn btn-primary" href="${esc(j.url)}" rel="nofollow noopener" target="_blank">${j.evergreen ? "See openings" : "Apply"} on ${esc(j.company)}'s site</a></div>
+  ${(j.more_roles || []).length ? `<p class="job-also">Also hiring at this location: ${j.more_roles.map(r => `<a href="#${slugify(r.title)}">${esc(r.title)}</a>`).join(", ")}</p>` : ""}
   ${j.salary ? `<p><strong>Pay:</strong> ${esc(j.salary)}</p>` : ""}
   <div class="job-desc">${paras.length ? paras.map(p => p.startsWith("• ") ? `<p class="job-li">${esc(p.slice(2))}</p>` : `<p>${esc(p)}</p>`).join("") : `<p>See the full job description and requirements on ${esc(j.company)}'s site.</p>`}</div>
   <p class="hint">${j.evergreen ? `Summary written by Alpharetta List from ${esc(j.company)}'s careers page (checked ${esc(j.verified_on || j.posted)}). Openings change, so see their site for current positions.` : `Posted by ${esc(j.company)}.`} Alpharetta List isn't the employer and never charges job seekers.</p>${j.how_to_apply ? `<p><strong>How to apply:</strong> ${esc(j.how_to_apply)}</p>` : ""}
   <p><a class="btn btn-primary" href="${esc(j.url)}" rel="nofollow noopener" target="_blank">Apply now</a></p>
+  ${(j.more_roles || []).map(r => `<section class="job-role" id="${slugify(r.title)}"><h2>${esc(r.title)}</h2>
+  ${r.salary ? `<p><strong>Pay:</strong> ${esc(r.salary)}</p>` : ""}
+  <div class="job-desc">${r.description.split("\n").map(x => x.trim()).filter(Boolean).map(x => x.startsWith("• ") ? `<p class="job-li">${esc(x.slice(2))}</p>` : `<p>${esc(x)}</p>`).join("")}</div>
+  <p><a class="btn btn-primary" href="${esc(r.url)}" rel="nofollow noopener" target="_blank">Apply for ${esc(r.title)}</a></p></section>`).join("\n  ")}
   <p class="hint"><a href="mailto:hello@alpharettalist.com?subject=${encodeURIComponent("Report a job post: " + j.title + " at " + j.company)}">Report this job</a> if it's filled, wrong or looks suspicious.</p>
   ${similar.length ? `<h2>Similar jobs nearby</h2>${jobList(similar, "")}` : ""}
   ${JOB_DISCLAIMER}
