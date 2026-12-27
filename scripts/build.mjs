@@ -100,7 +100,7 @@ for (const r of sheetFeatured) {
   const about = paras(r.description);
   Object.assign(p, {
     name, cat: r.category ? catOf(r.category) : p.cat || "services", type: r.subcategory || p.type || "Local business",
-    address: r.address || p.address || "", phone: r.phone || p.phone || "", website: r.website || p.website || "", hours: r.hours || p.hours || "",
+    address: p.serviceArea ? "" : r.address || p.address || "", phone: r.phone || p.phone || "", website: r.website || p.website || "", hours: r.hours || p.hours || "",
     ...(about.length ? { about, desc: about[0].split(/(?<=[.!?])\s/)[0].slice(0, 220) } : {}),
     premium: true, deals: r.deals || "", booking: r.booking_url || "", facebook: r.facebook || "", instagram: r.instagram || "",
     mentions: String(r.mention_in || "").split(/\s*,\s*/).filter(Boolean), checked: BUILD_DATE, logo: "", photos: []
@@ -376,7 +376,7 @@ ${events.length ? `<section class="m-sec" id="events"><div class="wrap"><div cla
 </div></section>
 
 <section class="m-sec alt" id="featured"><div class="wrap"><div class="m-head"><h2>Featured local businesses</h2><a href="/advertise/#featured-spots">Get Featured</a></div>
-  <div class="m-row">${paid.slice(0, 4).map(p => `<a class="m-fc paid" href="/places/${p.slug}/">${p.photos && p.photos[0] ? `<img src="${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">` : ""}<span class="bd">&#9733; Featured customer</span><strong>${esc(p.name)}</strong><span>${esc(p.type)} &middot; ${esc(p.area || "Alpharetta")}</span></a>`).join("")}${Array.from({ length: Math.max(0, 4 - paid.length) }, () => `<a class="m-fc you" href="/advertise/#featured-spots"><span class="you-plus" aria-hidden="true">+</span><span class="bd">Open spot</span><strong>Your business here</strong><span class="you-sub">Be the first name locals see</span><ul class="you-perks"><li>Top of your category</li><li>Photos and logo</li><li>Link to your website</li></ul><em>Claim this spot &middot; $19/mo</em></a>`).join("")}</div>
+  <div class="m-row">${paid.slice(0, 4).map(p => `<a class="m-fc paid" href="/places/${p.slug}/">${p.photos && p.photos[0] ? `<img src="${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">` : `<span class="m-fc-ph" aria-hidden="true">${esc(p.name)}</span>`}<span class="bd">&#9733; Featured customer</span><strong>${esc(p.name)}</strong><span>${esc(p.type)} &middot; ${esc(p.area || "Alpharetta")}</span></a>`).join("")}${Array.from({ length: Math.max(0, 4 - paid.length) }, () => `<a class="m-fc you" href="/advertise/#featured-spots"><span class="you-plus" aria-hidden="true">+</span><span class="bd">Open spot</span><strong>Your business here</strong><span class="you-sub">Be the first name locals see</span><ul class="you-perks"><li>Top of your category</li><li>Photos and logo</li><li>Link to your website</li></ul><em>Claim this spot &middot; $19/mo</em></a>`).join("")}</div>
 </div></section>
 
 ${allJobs.length ? `<section class="m-sec" id="jobs"><div class="wrap"><div class="m-head"><h2>Hiring now in Alpharetta</h2><a href="/jobs/">See the job board</a></div><p class="m-sub">A helping hand for neighbors looking for work close to home, with openings from local businesses and employers that are always hiring.</p><div class="jobs-list jobs-home">${allJobs.slice(0, 6).map(jobCard).join("")}</div><div class="jobs-home-cta"><a class="btn btn-primary" href="/jobs/">Browse all jobs</a><a class="btn btn-gold-ghost" href="/jobs/post/">Hiring? Post a job</a></div></div></section>` : ""}
@@ -675,7 +675,7 @@ for (const p of places) {
   const kind = p.cat === "restaurants" ? (p.cuisine ? p.cuisine.toLowerCase() + " " : "") + (/(bar|tavern|saloon|lounge)/i.test(p.type) ? "spot" : "restaurant") : p.type.toLowerCase();
   const tips = (p.tips && p.tips.length ? p.tips : CAT_TIPS[p.cat] || []);
   const faq = [
-    { q: `Where is ${p.name} located?`, a: p.address ? `${p.name} is located at ${p.address}, ${areaText}.` : `${p.name} is ${areaText}. Use the directions button for the exact location.` },
+    { q: `Where is ${p.name} located?`, a: p.serviceArea ? `${p.name} comes to you. It serves ${p.serviceArea}, and has no public walk-in location.` : p.address ? `${p.name} is located at ${p.address}, ${areaText}.` : `${p.name} is ${areaText}. Use the directions button for the exact location.` },
     ...(p.cat === "restaurants" ? [{ q: `What kind of food does ${p.name} serve?`, a: `${p.name} is a ${p.type.toLowerCase()} spot in ${city}. ${p.desc}` }] : [{ q: `What does ${p.name} offer?`, a: `${p.name} is listed under ${catLabel(p.cat).toLowerCase()} (${p.type.toLowerCase()}). ${p.desc}` }]),
     { q: `What are ${p.name}'s hours?`, a: p.hours ? `${p.name} hours: ${p.hours}. Hours can change on holidays, so ${p.phone ? "call " + p.phone : "check ahead"} to confirm.` : p.website ? `Hours can change seasonally, so check ${hostOf(p.website)} or call ahead before visiting.` : `Hours can change seasonally, so call ahead or check the business's official listing before visiting.` },
     ...(p.phone ? [{ q: `What is the phone number for ${p.name}?`, a: `You can reach ${p.name} at ${p.phone}.` }] : []),
@@ -685,15 +685,15 @@ for (const p of places) {
   const ldPlace = {
     "@context": "https://schema.org", "@type": p.schema || "LocalBusiness", name: p.name, description: p.about && p.about.length ? p.about.join(" ") : p.desc, url: `${SITE}/places/${p.slug}/`,
     ...(addrParts ? { address: { "@type": "PostalAddress", streetAddress: addrParts[1], addressLocality: addrParts[2], addressRegion: "GA", postalCode: addrParts[3], addressCountry: "US" } } : { address: { "@type": "PostalAddress", addressLocality: isNearby ? city : "Alpharetta", addressRegion: "GA", addressCountry: "US" } }),
-    ...(p.phone ? { telephone: p.phone } : {}), ...(p.openingHours ? { openingHours: p.openingHours } : {}), ...(p.priceRange ? { priceRange: p.priceRange } : {}), ...(p.cuisine ? { servesCuisine: p.cuisine } : {}), ...(p.website ? { sameAs: [p.website] } : {})
+    ...(p.serviceArea ? { areaServed: p.serviceArea } : {}), ...(p.phone ? { telephone: p.phone } : {}), ...(p.openingHours ? { openingHours: p.openingHours } : {}), ...(p.priceRange ? { priceRange: p.priceRange } : {}), ...(p.cuisine ? { servesCuisine: p.cuisine } : {}), ...(p.website ? { sameAs: [p.website] } : {})
   };
   const ldFaq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   const telHref = p.phone ? "tel:+1" + p.phone.replace(/\D/g, "").replace(/^1/, "") : "";
-  const actions = `<div class="pl-actions"><a class="btn btn-primary" href="${mapsLink(p)}" rel="noopener" target="_blank">Get directions</a>${p.phone ? `<a class="btn btn-ghost" href="${telHref}">Call ${esc(p.phone)}</a>` : ""}${p.website ? `<a class="btn btn-ghost" href="${esc(p.website)}" rel="noopener ${p.premium ? "sponsored" : "nofollow"}" target="_blank">Visit website</a>` : ""}${p.premium && p.booking ? `<a class="btn btn-primary" href="${esc(p.booking)}" rel="noopener sponsored" target="_blank">Book now</a>` : ""}</div>`;
+  const actions = `<div class="pl-actions">${p.serviceArea ? "" : `<a class="btn btn-primary" href="${mapsLink(p)}" rel="noopener" target="_blank">Get directions</a>`}${p.phone ? `<a class="btn btn-ghost" href="${telHref}">Call ${esc(p.phone)}</a>` : ""}${p.website ? `<a class="btn btn-ghost" href="${esc(p.website)}" rel="noopener ${p.premium ? "sponsored" : "nofollow"}" target="_blank">Visit website</a>` : ""}${p.premium && p.booking ? `<a class="btn btn-primary" href="${esc(p.booking)}" rel="noopener sponsored" target="_blank">Book now</a>` : ""}</div>`;
   const facts = `<dl class="pl-facts">
       <div><dt>Category</dt><dd><a href="${listUrl}">${esc(catLabel(p.cat))}</a></dd></div>
       <div><dt>Type</dt><dd>${esc(p.type)}</dd></div>
-      <div><dt>${p.address ? "Address" : "Area"}</dt><dd>${esc(p.address || p.area || "Alpharetta, GA")}</dd></div>
+      <div><dt>${p.serviceArea ? "Service area" : p.address ? "Address" : "Area"}</dt><dd>${esc(p.serviceArea || p.address || p.area || "Alpharetta, GA")}</dd></div>
       ${p.hours ? `<div><dt>Hours</dt><dd>${esc(p.hours)}</dd></div>` : ""}
       ${p.phone ? `<div><dt>Phone</dt><dd><a href="${telHref}">${esc(p.phone)}</a></dd></div>` : ""}
       ${p.website ? `<div><dt>Website</dt><dd><a href="${esc(p.website)}" rel="noopener nofollow" target="_blank">${esc(hostOf(p.website))}</a></dd></div>` : ""}
