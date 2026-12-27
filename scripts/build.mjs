@@ -932,12 +932,12 @@ const bizCoreFields = (descHint, minWords) => `
     ["Facebook and Instagram links", no, tick],
     ["Mentions in related guides (Avalon, Halcyon, holiday, kids and more)", no, tick],
     ["Website link and local citation that supports your local SEO", "Basic link", "<strong>Prominent link, plus links from related guides</strong>"],
-    ["Goes live", "Within 7 to 14 days", "<strong>Right away (fast pass)</strong>"],
+    ["Goes live", "Usually within 1 to 2 days", "<strong>Right away</strong>"],
     ["Priority updates whenever your hours or info change", no, tick],
     ["Review before going live", "Automatic checks", "Personal setup by our team"]
   ];
   const faqs = [
-    { q: "Is the free listing really free?", a: "Yes. A basic listing with your name, address, phone, hours and a short description is free. Fill out the form on this page and, if it passes our checks, it goes live within 7 to 14 days. Want to skip the wait? A Featured listing works as a fast pass and goes live right away." },
+    { q: "Is the free listing really free?", a: "Yes. A basic listing with your name, address, phone, hours and a short description is free. Fill out the form on this page and, if it passes our checks, it usually goes live within 1 to 2 days. Want more people to see it? A Featured listing goes live right away and gets a homepage spot and the top of its category." },
     { q: "What do I get with a Featured listing?", a: "Your business is pinned to the top of its category and service pages with a Featured badge, and your page gets your logo, up to 10 photos, a deals box, a booking button, social links, a longer write-up and mentions in related Alpharetta guides. You also get a link to your website from a trusted local Alpharetta site, plus a consistent local listing of your name, address and phone, the kind of local mentions that support your visibility in Google local search and send customers straight to your site." },
     { q: "How does Lifetime work?", a: "Lifetime is a single $49 payment at our founding price. Your listing stays Featured for as long as Alpharetta List runs, with no monthly bill. The founding price will go up as the site grows." },
     { q: "Can I cancel the monthly plan?", a: "Yes, anytime. Your listing goes back to a free listing at the end of the billing period, and nothing else changes." },

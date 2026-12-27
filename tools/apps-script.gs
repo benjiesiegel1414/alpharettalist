@@ -3,8 +3,8 @@
  * "AlpharettaList Submissions" Google Sheet below).
  *
  * Tabs:
- * - Businesses: free listings from /add-your-business/. Checked by the rules below; clean ones get approved = hold
- *   and are switched to yes 7 days after submission (unless they buy Featured first). Anything that fails a rule gets approved = review and emails you.
+ * - Businesses: free listings from /add-your-business/. Checked by the rules below; clean ones get approved = hold,
+ *   anything that fails a rule gets approved = review. Both are looked over and published in the daily morning check. No email is sent.
  * - Featured: paid listing details from /featured/setup/ (after Stripe checkout), with logo and up to 10 photos
  *   saved to a Google Drive folder. Auto-approved (approved = yes) when they came from a real Stripe checkout link,
  *   the checkout ID hasn't been used before and the content passes the same checks as free listings. Each one emails
@@ -135,7 +135,7 @@ function columnHas_(sh, header, col, value) {
 function checkBusiness_(p, sh, header) {
   var problems = contentProblems_(p, 25, 400);
   if (columnHas_(sh, header, "business_name", p.business_name)) problems.push("duplicate of an earlier submission");
-  return problems.length ? { decision: "review", notes: problems.join("; ") } : { decision: "hold", notes: "Passed all automatic checks; free listing goes live " + Utilities.formatDate(new Date(Date.now() + 7 * 864e5), "America/New_York", "MMM d") + " (7 days) unless they pay for Featured" };
+  return problems.length ? { decision: "review", notes: problems.join("; ") } : { decision: "hold", notes: "Passed all automatic checks; publish in the next daily check" };
 }
 
 function checkEvent_(p) {
@@ -184,6 +184,7 @@ function photoFolder_() {
 }
 
 function notify_(tab, p, v) {
+  if (tab === "Businesses" || tab === "Events") return; // free submissions are handled in the daily check, no email
   var to = PropertiesService.getScriptProperties().getProperty("NOTIFY_EMAIL") || NOTIFY_EMAIL_DEFAULT;
   var subject = tab === "Job" ? "New JOB POST ($19/mo): " + (p.job_title || "") + " at " + (p.business_name || "") + " [publish within 1 business day]"
     : tab === "Featured" ? "New FEATURED listing (" + (p.plan || "") + "): " + (p.business_name || "") + (v.decision === "yes" ? " [auto-approved, live within the hour]" : " [needs review]")
