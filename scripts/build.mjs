@@ -984,7 +984,7 @@ const bizCoreFields = (descHint, minWords) => `
   <div>
     <h2 class="biz-h" style="margin-top:0">Create your free listing</h2>
     <p class="lede" style="margin-top:0">Takes about two minutes. Listings that pass our automatic checks usually go live within the hour. Want photos, your logo and top placement? <a href="${STRIPE_MONTHLY}" rel="noopener">Go Featured</a> instead.</p>
-    <form class="form biz-form" data-wl-form="Businesses" data-success="Thanks! Your listing is in. If it passes our checks it will usually go live within the hour, and we'll email you if we have any questions.">
+    <form class="form biz-form" data-wl-form="Businesses" data-success="Thanks! Your listing is in. If it passes our checks it will usually go live within 1 to 2 days, and we'll email you the link.">
       ${bizCoreFields("25 to 150 words. What you do, who you serve, what makes you different.", 25)}
       <div class="row"><label>Your name<input name="contact_name" autocomplete="name"></label>
       <label>Your email * <span class="hint">Never published</span><input name="email" type="email" required autocomplete="email"></label></div>
