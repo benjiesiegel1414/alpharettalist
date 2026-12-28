@@ -738,7 +738,7 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
     <div class="pl-card">
       <h2>At a glance</h2>
       ${facts}
-      <a class="btn btn-primary" style="width:100%" href="${mapsLink(p)}" rel="noopener" target="_blank">Get directions</a>
+      ${p.serviceArea ? "" : `<a class="btn btn-primary" style="width:100%" href="${mapsLink(p)}" rel="noopener" target="_blank">Get directions</a>`}
     </div>
   </div></aside>
 </div>
