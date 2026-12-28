@@ -100,6 +100,15 @@
         "See completed projects",
         "https://hollanddesignconstruction.com/portfolio/"
       ]
+    ],
+    "showPhotos": true,
+    "photos": [
+      "/assets/premium/holland-design-1.jpg",
+      "/assets/premium/holland-design-2.jpg",
+      "/assets/premium/holland-design-3.jpg",
+      "/assets/premium/holland-design-4.jpg",
+      "/assets/premium/holland-design-5.jpg",
+      "/assets/premium/holland-design-6.jpg"
     ]
   }
 }
