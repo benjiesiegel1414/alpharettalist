@@ -89,5 +89,17 @@
       "/assets/premium/yanover-construction-5.jpg",
       "/assets/premium/yanover-construction-6.jpg"
     ]
+  },
+  "holland-design-and-construction-inc": {
+    "links": [
+      [
+        "Book a consultation",
+        "https://hollanddesignconstruction.com/book-consultation/"
+      ],
+      [
+        "See completed projects",
+        "https://hollanddesignconstruction.com/portfolio/"
+      ]
+    ]
   }
 }
