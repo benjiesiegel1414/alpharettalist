@@ -7,8 +7,7 @@
  *   anything that fails a rule gets approved = review. Both are looked over and published in the daily morning check. No email is sent.
  * - Featured: paid listing details from /featured/setup/ (after Stripe checkout), with logo and up to 10 photos
  *   saved to a Google Drive folder. Auto-approved (approved = yes) when they came from a real Stripe checkout link,
- *   the checkout ID hasn't been used before and the content passes the same checks as free listings. Each one emails
- *   you so you can match it to the payment in Stripe. (Optional: add a STRIPE_SECRET_KEY script property, a
+ *   the checkout ID hasn't been used before and the content passes the same checks as free listings. No email is sent; payments are matched in the daily checks. (Optional: add a STRIPE_SECRET_KEY script property, a
  *   restricted key with read access to Checkout Sessions, and the payment itself is verified with Stripe too.)
  * - Events: event submissions from /submit-event/ (same rules, approved = review by default).
  * - "Businesses Public" and "Featured Public": approved rows only, no emails. Published to the web as CSV for the site.
@@ -184,7 +183,7 @@ function photoFolder_() {
 }
 
 function notify_(tab, p, v) {
-  if (tab === "Businesses" || tab === "Events") return; // free submissions are handled in the daily check, no email
+  return; // Benjie, Dec 27, 2026: no notification emails at all; every tab is checked three times a day
   var to = PropertiesService.getScriptProperties().getProperty("NOTIFY_EMAIL") || NOTIFY_EMAIL_DEFAULT;
   var subject = tab === "Job" ? "New JOB POST ($19/mo): " + (p.job_title || "") + " at " + (p.business_name || "") + " [publish within 1 business day]"
     : tab === "Featured" ? "New FEATURED listing (" + (p.plan || "") + "): " + (p.business_name || "") + (v.decision === "yes" ? " [auto-approved, live within the hour]" : " [needs review]")
