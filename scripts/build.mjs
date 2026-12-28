@@ -859,7 +859,7 @@ for (const [key, d] of Object.entries(DISTRICTS)) {
   <article class="prose">
     ${content}
     ${listings.length ? `<h2 id="listings">${esc(pg.listingsHeading || "Listings in our directory")}</h2><div class="listings district-listings">${listings.map(listingCard).join("")}</div>` : ""}
-    ${(() => { const prem = places.filter(p => p.premium && (p.mentions || []).some(m => m.toLowerCase().startsWith(d.name.toLowerCase()))); return prem.length ? `<h2 id="featured-businesses">Featured ${esc(d.name)} businesses</h2><div class="listings district-listings">${prem.map(listingCard).join("")}</div>` : ""; })()}
+    ${(() => { const prem = places.filter(p => p.premium && (p.mentions || []).some(m => m.toLowerCase().startsWith(d.name.toLowerCase()))); return prem.length ? `<h2 id="featured-businesses">Featured local businesses</h2><div class="listings district-listings">${prem.map(listingCard).join("")}</div>` : ""; })()}
     ${pg.faqs && pg.faqs.length ? `<section class="faq" id="faq"><h2>Frequently asked questions</h2>${pg.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${f.a}</p></details>`).join("")}</section>` : ""}
     <div class="related"><h2>More in our ${esc(d.name)} guide</h2><ul class="guide-links">${others.map(x => `<li><a href="/${key}/${x.slug ? x.slug + "/" : ""}">${esc(x.h1)}</a></li>`).join("")}</ul></div>
     ${d.sources ? `<section class="sources"><h2 style="font-size:20px">Sources</h2><ul>${d.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></li>`).join("")}</ul><p>Hours, menus and event dates change. Spot something out of date? Email <a href="mailto:hello@alpharettalist.com">hello@alpharettalist.com</a></p></section>` : ""}
