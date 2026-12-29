@@ -961,5 +961,16 @@ button[disabled]{opacity:.6;cursor:progress}
 
 .m-feat-row+.m-feat-row{margin-top:16px}
 
+/* Whole card is clickable: the card's main link is stretched over the box, other links stay on top */
+.job,.listing,.post-card,.event-item,.agent,.claim,.job-cta,.job-apply-box,.ad-card{position:relative}
+.job .job-t a::after,.listing h3 a::after,.post-card h3 a::after,.event-item .ev-main::after,.agent .btn::after,.claim a:only-of-type::after,.job-cta .btn::after,.job-apply-box>.btn::after,.ad-card a:only-of-type::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.listing .meta a,.listing .area-link,.event-item a:not(.ev-main),.job-apply-box span a{position:relative;z-index:2}
+.agent .btn,.job-cta .btn,.job-apply-box>.btn{position:static;transform:none!important;overflow:visible}
+.event-item:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.event-item:not(:has(.ev-main)):hover h3{text-decoration:none}
+.agent,.claim,.job-cta,.job-apply-box,.ad-card{transition:border-color .2s,box-shadow .2s}
+.agent:hover,.claim:hover,.job-cta:hover,.job-apply-box:hover,.ad-card:has(a):hover{border-color:#C9A24B;box-shadow:0 6px 18px rgba(23,19,16,.06)}
+.job:hover .job-t a,.post-card:hover h3 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
 .foot-h{font-size:14px;color:#fff;margin:0 0 14px;font-weight:600;font-family:var(--sans)}
 .h4{font-family:var(--serif);font-weight:500;font-size:22px;margin:2px 0 0;line-height:1.2}
