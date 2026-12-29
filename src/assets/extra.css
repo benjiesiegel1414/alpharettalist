@@ -730,3 +730,5 @@ button[disabled]{opacity:.6;cursor:progress}
 
 /* Featured card before the business sends photos */
 .m-fc .m-fc-ph{display:flex;align-items:center;justify-content:center;height:135px;margin-bottom:12px;padding:0 18px;border-radius:8px;text-align:center;font-family:var(--serif);font-size:22px;line-height:1.2;color:#e8cf8f;background:radial-gradient(circle at 80% 10%,#6b5426 0,#2a2520 55%,#15110d 100%)}
+
+.m-feat-row+.m-feat-row{margin-top:16px}

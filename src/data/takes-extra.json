@@ -110,5 +110,21 @@
       "/assets/premium/holland-design-5.jpg",
       "/assets/premium/holland-design-6.jpg"
     ]
+  },
+  "sunset-alpharetta": {
+    "schema": "Restaurant",
+    "logo": "/assets/premium/sunset-alpharetta-logo.jpg",
+    "photos": [
+      "/assets/premium/sunset-alpharetta-1.jpg",
+      "/assets/premium/sunset-alpharetta-2.jpg",
+      "/assets/premium/sunset-alpharetta-3.jpg",
+      "/assets/premium/sunset-alpharetta-4.jpg",
+      "/assets/premium/sunset-alpharetta-5.jpg",
+      "/assets/premium/sunset-alpharetta-6.jpg",
+      "/assets/premium/sunset-alpharetta-7.jpg",
+      "/assets/premium/sunset-alpharetta-8.jpg",
+      "/assets/premium/sunset-alpharetta-9.jpg",
+      "/assets/premium/sunset-alpharetta-10.jpg"
+    ]
   }
 }

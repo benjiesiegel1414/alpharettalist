@@ -797,13 +797,13 @@
   },
   {
     "slug": "best-restaurants-downtown-alpharetta-ga",
-    "title": "Best Restaurants in Downtown Alpharetta, GA (2026): 22 Local Favorites",
+    "title": "Best Restaurants in Downtown Alpharetta, GA (2026): 23 Local Favorites",
     "seoTitle": "Best Downtown Alpharetta Restaurants (2026) | Hours & Picks",
     "h1": "The Best Restaurants in Downtown Alpharetta (2026)",
     "description": "Where to eat in downtown Alpharetta: steakhouses, date-night spots, rooftops, tacos, pizza and brunch near Main Street and City Center, with hours checked November 2026.",
     "category": "Food and Drink",
     "published": "2026-11-11",
-    "updated": "2026-11-11",
+    "updated": "2026-12-28",
     "readMins": 7,
     "coverPrompt": "Photorealistic evening street scene of a charming small-town Southern main street with brick restaurant storefronts, string lights over outdoor patio dining, warm glowing windows, people silhouettes blurred, autumn trees, warm charcoal and gold tones, no text, no logos, no readable signs, no recognizable people",
     "faq": [
@@ -821,7 +821,7 @@
       },
       {
         "q": "Which downtown Alpharetta restaurants are open late?",
-        "a": "Up On The Roof and Truck & Tap stay open until 2am and 1am on Friday and Saturday, and Taffer's Tavern also serves late on weekends."
+        "a": "Sunset Alpharetta is open until 2am on Friday and Saturday with DJs. Up On The Roof and Truck & Tap stay open until 2am and 1am on Friday and Saturday, and Taffer's Tavern also serves late on weekends."
       },
       {
         "q": "Are downtown Alpharetta restaurants open on Monday?",
@@ -864,6 +864,10 @@
       {
         "name": "Amasa Mexican Kitchen",
         "url": "https://www.amasamexican.com/"
+      },
+      {
+        "name": "Sunset Alpharetta (checked December 28, 2026)",
+        "url": "https://sunsetalpharetta.com/"
       }
     ]
   },
@@ -2383,7 +2387,7 @@
     "description": "Ring in 2027 in Alpharetta: Noon Year's Eve for kids, UP on the Roof's rooftop party, Roaring Social, The Velvet Note, Helium comedy, free Lights on the Loop and New Year's Day ideas, with times and prices.",
     "category": "Events",
     "published": "2026-11-26",
-    "updated": "2026-12-17",
+    "updated": "2026-12-28",
     "readMins": 6,
     "coverPrompt": "Photorealistic wide 16:9 New Year's Eve celebration on a rooftop terrace in a small Southern downtown at night: champagne glasses raised in the foreground, gold balloons and string lights, sparkling confetti in the air, soft bokeh of a city skyline and festive lights beyond, warm charcoal and gold tones, editorial magazine style, only hands visible, no faces, no text, no logos, no readable signs, no numbers",
     "faq": [
@@ -2393,7 +2397,7 @@
       },
       {
         "q": "Where can adults ring in 2027 in Alpharetta?",
-        "a": "Options include Champagne Dreams at UP on the Roof downtown (6 p.m. to 2 a.m., tickets from $75), The Roaring Countdown at Roaring Social ($150 general admission), The Velvet Note's jazz shows ($99 to $119) and Helium Comedy Club's 7:30 and 10 p.m. shows."
+        "a": "Options include Champagne Dreams at UP on the Roof downtown (6 p.m. to 2 a.m., tickets from $75), The Roaring Countdown at Roaring Social ($150 general admission), the Sunset New Year's Eve Party at Sunset Alpharetta (9 p.m. to 2 a.m., tickets from $44.99), The Velvet Note's jazz shows ($99 to $119) and Helium Comedy Club's 7:30 and 10 p.m. shows."
       },
       {
         "q": "Is Avalon on Ice open on New Year's Eve and New Year's Day?",
@@ -2460,6 +2464,10 @@
       {
         "name": "Fulton County Schools calendar",
         "url": "https://www.fultonschools.org/calendar01"
+      },
+      {
+        "name": "Sunset Alpharetta: New Year's Eve Party",
+        "url": "https://sunsetalpharetta.com/"
       }
     ]
   },
@@ -3583,7 +3591,7 @@
     "description": "What's happening in Alpharetta on New Year's Day and the Jan. 1-3, 2027 weekend: Avalon on Ice holiday hours, the last nights of free Lights on the Loop, the Merry Maze's final days, First Day Hikes and Carlos Mencia at Helium, with times and prices.",
     "category": "Events",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-28",
     "readMins": 6,
     "coverPrompt": "Photorealistic wide 16:9 upscale suburban town plaza on a crisp winter evening just after New Year's, an outdoor ice rink glowing under strings of warm golden bistro lights, a tree-lined walking trail wrapped in white lights leading into the distance, a few small blurred figures seen from behind as soft silhouettes, a hint of leftover gold confetti on the pavement in the foreground, warm charcoal and gold tones, editorial magazine style, no text, no logos, no readable signs, no recognizable real people",
     "faq": [
@@ -3636,6 +3644,10 @@
       {
         "name": "Discover Atlanta: The Elf Upstairs Holiday Pop-Up at HOBNOB Halcyon",
         "url": "https://discoveratlanta.com/event/detail/the-elf-upstairs-holiday-pop-up-at-hobnob-halcyon/2027-01-01"
+      },
+      {
+        "name": "Sunset Alpharetta: holiday hours",
+        "url": "https://sunsetalpharetta.com/"
       }
     ]
   },

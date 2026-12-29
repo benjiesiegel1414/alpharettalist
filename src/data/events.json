@@ -477,5 +477,19 @@
   "time": "3 to 5 p.m.",
   "desc": "A guided holiday canvas painting workshop for adults and kids of all ages, with festive music and snacks included. No art experience needed; join on either December 20 or 21, in person near Fowler Park in Alpharetta or online. In-person: $35 per painting or $50 for two sharing one canvas; online: $25 per person. Register by calling 763-568-6998.",
   "url": "https://www.creatorstopstudio.com/"
+ },
+ {
+  "slug": "sunset-new-years-eve-party-2026",
+  "title": "Sunset New Year's Eve Party",
+  "start": "2026-12-31",
+  "end": "2026-12-31",
+  "venue": "Sunset Alpharetta",
+  "desc": "Ring in 2027 downtown with DJ sets from Matt Silliman, DJ Lincoln Hauk and Tate Garner, dancing and a midnight countdown. 21+ with valid ID.",
+  "image": "/assets/events/sunset-new-years-eve-party-2026.jpg",
+  "time": "9 p.m.-2 a.m. (doors 4 p.m.)",
+  "venueSlug": "sunset-alpharetta",
+  "address": "10 N Broad St, Alpharetta, GA 30009",
+  "url": "https://posh.vip/e/sunset-new-years-eve-party",
+  "priceText": "From $44.99"
  }
 ]
