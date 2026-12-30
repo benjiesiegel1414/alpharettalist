@@ -2387,7 +2387,7 @@
     "description": "Ring in 2027 in Alpharetta: Noon Year's Eve for kids, UP on the Roof's rooftop party, Roaring Social, The Velvet Note, Helium comedy, free Lights on the Loop and New Year's Day ideas, with times and prices.",
     "category": "Events",
     "published": "2026-11-26",
-    "updated": "2026-12-28",
+    "updated": "2026-12-30",
     "readMins": 6,
     "coverPrompt": "Photorealistic wide 16:9 New Year's Eve celebration on a rooftop terrace in a small Southern downtown at night: champagne glasses raised in the foreground, gold balloons and string lights, sparkling confetti in the air, soft bokeh of a city skyline and festive lights beyond, warm charcoal and gold tones, editorial magazine style, only hands visible, no faces, no text, no logos, no readable signs, no numbers",
     "faq": [
@@ -3335,7 +3335,7 @@
     "description": "What's open and closed in Alpharetta on New Year's Eve and New Year's Day 2027: North Point Mall, Halcyon and Avalon hours, Walmart, Target and grocery stores, the library, post office, restaurants and the city's holiday trash schedule.",
     "category": "Events",
     "published": "2026-12-09",
-    "updated": "2026-12-09",
+    "updated": "2026-12-30",
     "readMins": 6,
     "coverPrompt": "Photorealistic wide 16:9 scene of a quiet suburban downtown shopping street on New Year's Day morning, softly lit shop windows, leftover gold and silver New Year's balloons and streamers near a doorway, a coffee cup and shopping bag on a wooden bench in the foreground, string lights overhead, crisp winter light, warm charcoal and gold tones, editorial magazine style, no text, no logos, no readable signs, no recognizable real people",
     "faq": [
@@ -3420,6 +3420,10 @@
       {
         "name": "Awesome Alpharetta: Lights on the Loop 2026",
         "url": "https://www.awesomealpharetta.com/lights-on-the-loop-2026/"
+      },
+      {
+        "name": "Sunset Alpharetta: New Year's Day hours",
+        "url": "https://sunsetalpharetta.com/"
       }
     ]
   },
@@ -3591,7 +3595,7 @@
     "description": "What's happening in Alpharetta on New Year's Day and the Jan. 1-3, 2027 weekend: Avalon on Ice holiday hours, the last nights of free Lights on the Loop, the Merry Maze's final days, First Day Hikes and Carlos Mencia at Helium, with times and prices.",
     "category": "Events",
     "published": "2026-12-12",
-    "updated": "2026-12-28",
+    "updated": "2026-12-30",
     "readMins": 6,
     "coverPrompt": "Photorealistic wide 16:9 upscale suburban town plaza on a crisp winter evening just after New Year's, an outdoor ice rink glowing under strings of warm golden bistro lights, a tree-lined walking trail wrapped in white lights leading into the distance, a few small blurred figures seen from behind as soft silhouettes, a hint of leftover gold confetti on the pavement in the foreground, warm charcoal and gold tones, editorial magazine style, no text, no logos, no readable signs, no recognizable real people",
     "faq": [
