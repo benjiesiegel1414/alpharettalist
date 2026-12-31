@@ -424,17 +424,20 @@ ${newsletter}`;
 
 // Return the hours for one day ("closed", "11am-9pm") from a string like "Mon-Thu 11am-9pm; Fri-Sat 11am-10pm; Sun closed", or null.
 const DAY_AB = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const DAY_SEG = /(?<=^|,\s*)((?:Daily|(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:-(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun))?(?:\s*(?:,|&|and\b)\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:-(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun))?)*))\s+(.+?)(?=,\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b|$)/g;
 const dayHours = (hours, day) => {
   if (!hours || !/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Daily)/.test(hours) || /lunch|dinner|brunch|kitchen|bar |season|varies|appoint/i.test(hours)) return null;
   const di = DAY_AB.indexOf(day);
-  for (const seg of hours.split(/;\s*|,\s*(?=(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b)/)) {
-    const m = seg.match(/^(Daily|Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:-(Mon|Tue|Wed|Thu|Fri|Sat|Sun))?(?:,\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun))*\s+(.+)$/);
-    if (!m) continue;
-    const val = m[3].trim().replace(/\.$/, "");
-    if (m[1] === "Daily") return val;
-    const a = DAY_AB.indexOf(m[1]), b = m[2] ? DAY_AB.indexOf(m[2]) : a;
-    const inRange = a <= b ? di >= a && di <= b : di >= a || di <= b;
-    if (inRange && !/,/.test(seg.slice(0, seg.indexOf(" ")))) return /closed/i.test(val) ? "closed" : val;
+  // A segment is one or more days or day ranges ("Tue-Thu & Sun", "Tue, Thu, Fri") followed by a value.
+  for (const seg of hours.split(/;\s*/)) {
+    for (const m of seg.matchAll(DAY_SEG)) {
+      const val = m[2].trim().replace(/\.$/, "");
+      const hit = m[1] === "Daily" || m[1].split(/\s*(?:,|&|and)\s*/).some(part => {
+        const [from, to = from] = part.split("-").map(d => DAY_AB.indexOf(d));
+        return from <= to ? di >= from && di <= to : di >= from || di <= to;
+      });
+      if (hit) return /^closed/i.test(val) ? "closed" : val;
+    }
   }
   return null;
 };
@@ -448,7 +451,7 @@ const hoursFacts = (rows) => {
   for (const [d, v] of rows) {
     if (!v) continue;
     if (v === "closed") { closed.push(d); continue; }
-    for (const rng of v.split(",")) {
+    for (const rng of v.split(/[,&]/)) {
       const [a, b] = rng.split("-").map(x => x && x.trim());
       const s = toMin(a), e = toMin(b);
       if (s != null && s <= 7 * 60 + 30) early.push(d);
@@ -676,7 +679,7 @@ for (const p of places) {
   const tips = (p.tips && p.tips.length ? p.tips : CAT_TIPS[p.cat] || []);
   const faq = [
     { q: `Where is ${p.name} located?`, a: p.serviceArea ? `${p.name} comes to you. It serves ${p.serviceArea}, and has no public walk-in location.` : p.address ? `${p.name} is located at ${p.address}, ${areaText}.` : `${p.name} is ${areaText}. Use the directions button for the exact location.` },
-    ...(p.cat === "restaurants" ? [{ q: `What kind of food does ${p.name} serve?`, a: `${p.name} is a ${p.type.toLowerCase()} spot in ${city}. ${p.desc}` }] : [{ q: `What does ${p.name} offer?`, a: `${p.name} is listed under ${catLabel(p.cat).toLowerCase()} (${p.type.toLowerCase()}). ${p.desc}` }]),
+    ...(p.cat === "restaurants" ? [{ q: `What kind of food does ${p.name} serve?`, a: `${p.name} is ${/^[aeio]/i.test(p.type) ? "an" : "a"} ${p.type.toLowerCase().replace(/\b(american|italian|indian|mexican|thai|chinese|japanese|korean|greek|mediterranean|french|vietnamese|spanish|cuban|persian|southern|asian|brazilian|peruvian|turkish|lebanese)\b/g, w => w[0].toUpperCase() + w.slice(1))} spot in ${city}. ${p.desc}` }] : [{ q: `What does ${p.name} offer?`, a: `${p.name} is listed under ${catLabel(p.cat).toLowerCase()} (${p.type.toLowerCase()}). ${p.desc}` }]),
     { q: `What are ${p.name}'s hours?`, a: p.hours ? `${p.name} hours: ${p.hours}. Hours can change on holidays, so ${p.phone ? "call " + p.phone : "check ahead"} to confirm.` : p.website ? `Hours can change seasonally, so check ${hostOf(p.website)} or call ahead before visiting.` : `Hours can change seasonally, so call ahead or check the business's official listing before visiting.` },
     ...(p.phone ? [{ q: `What is the phone number for ${p.name}?`, a: `You can reach ${p.name} at ${p.phone}.` }] : []),
     ...((() => { const s = dayHours(p.hours, "Sun"); if (!s || /\b(open|now)\b/i.test(p.name)) return []; return [{ q: `Is ${p.name} open on Sunday?`, a: s === "closed" ? `No. ${p.name} is closed on Sundays.` : `Yes. ${p.name} is open on Sundays, ${s}.` }]; })()),
