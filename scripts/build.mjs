@@ -761,8 +761,8 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
 // ---------- Events ----------
 {
   const crumbs = [["Home", "/"], ["Events", "/events/"]];
-  const evLD = events.map(e => ({ "@context": "https://schema.org", "@type": "Event", name: e.title, startDate: e.start, endDate: e.end || e.start, eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", description: e.desc,
-    location: { "@type": "Place", name: e.venue, address: e.address || "Alpharetta, GA" }, ...(e.url ? { url: e.url } : {}),
+  const evLD = events.map(e => ({ "@context": "https://schema.org", "@type": "Event", name: e.title, startDate: e.start, endDate: e.end || e.start, eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: `https://schema.org/${e.online ? "Online" : "Offline"}EventAttendanceMode`, description: e.desc,
+    location: e.online ? { "@type": "VirtualLocation", url: e.url } : { "@type": "Place", name: e.venue, address: e.address || "Alpharetta, GA" }, ...(e.url ? { url: e.url } : {}),
     image: [e.image ? SITE + e.image : SITE + "/assets/og.jpg"],
     organizer: { "@type": "Organization", name: e.organizer || e.venue, url: e.organizerUrl || e.url || SITE + "/events/" },
     performer: { "@type": "PerformingGroup", name: e.performer || e.title },

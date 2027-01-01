@@ -491,5 +491,20 @@
   "address": "10 N Broad St, Alpharetta, GA 30009",
   "url": "https://posh.vip/e/sunset-new-years-eve-party",
   "priceText": "From $44.99"
+ },
+ {
+  "slug": "couples-webinar-dr-nina-jefferson-2027",
+  "title": "We Love Each Other. So Why Do We Feel So Disconnected? (Free Couples Webinar)",
+  "start": "2027-01-20",
+  "end": "2027-01-20",
+  "venue": "Online via Zoom",
+  "time": "6:30-7:45 p.m.",
+  "desc": "A free live webinar with Dr. Nina Jefferson, a board-certified clinical psychologist in Alpharetta and founder of Prestige Psychology Suite. She covers why committed couples drift apart, the everyday habits that wear down closeness and the shifts that help partners reconnect, with a live Q&A. Come together or on your own. Educational only, not therapy or crisis support.",
+  "image": "/assets/events/couples-webinar-dr-nina-jefferson-2027.jpg",
+  "url": "https://prestigepsychologysuite.com/webinar",
+  "priceText": "Free, registration required",
+  "price": 0,
+  "organizer": "Prestige Psychology Suite",
+  "online": true
  }
 ]
