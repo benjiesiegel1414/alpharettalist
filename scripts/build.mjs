@@ -77,6 +77,10 @@ const sheetBiz = await sheet(process.env.SHEET_BUSINESSES_CSV || SHEET_BASE + "1
 const CAT_IDS = ["restaurants", "things-to-do", "parks", "arts", "shopping", "nearby", "home", "health", "realestate", "pets", "kids", "schools", "fitness", "beauty", "services", "coming-soon"];
 const catOf = (v) => { const k = String(v || "").toLowerCase().trim(); return CAT_IDS.includes(k) ? k : CAT_MAP[k] || "services"; };
 const hoursFromRow = (r) => r.hours || "";
+// First sentence of a description, without stopping at "Dr.", "St." or an initial like "John P."
+const firstSent = (t) => String(t || "").split(/(?<=[.!?])(?<!\b(?:Dr|Mr|Mrs|Ms|St|Jr|Sr|No|Ste|[A-Z])\.)\s/)[0].slice(0, 220);
+// Submitted businesses with a mailing address in a neighboring city get that city as their area.
+const nearbyArea = (address) => { const m = String(address || "").match(/,\s*([A-Za-z. ]+?),\s*(?:GA|Georgia)\b/); return m && m[1].trim() !== "Alpharetta" ? `${m[1].trim()} (nearby)` : ""; };
 const paras = (t) => String(t || "").split(/\n\s*\n|\r?\n/).map(x => x.trim()).filter(Boolean);
 for (const r of sheetBiz) {
   const name = r.business_name || r.name; if (!name) continue;
@@ -84,7 +88,7 @@ for (const r of sheetBiz) {
   if (places.some(p => p.slug === slug)) continue;
   const about = paras(r.description);
   places.push({ slug, name, cat: catOf(r.category), type: r.subcategory || r.category || "Local business", schema: "LocalBusiness",
-    address: r.address || "", desc: (about[0] || "").split(/(?<=[.!?])\s/)[0].slice(0, 220), about, website: r.website || "", phone: r.phone || "", hours: hoursFromRow(r), selfListed: true, checked: BUILD_DATE });
+    address: r.address || "", ...(nearbyArea(r.address) ? { area: nearbyArea(r.address) } : {}), desc: firstSent(about[0] || ""), about, website: r.website || "", phone: r.phone || "", hours: hoursFromRow(r), selfListed: true, checked: BUILD_DATE });
 }
 // Editorial takes for listings that come from the Businesses sheet.
 { const TX = json("data/takes-extra.json"); for (const p of places) if (!p.take && TX[p.slug]) Object.assign(p, TX[p.slug]); }
@@ -101,7 +105,7 @@ for (const r of sheetFeatured) {
   Object.assign(p, {
     name, cat: r.category ? catOf(r.category) : p.cat || "services", type: r.subcategory || p.type || "Local business",
     address: p.serviceArea ? "" : r.address || p.address || "", phone: r.phone || p.phone || "", website: r.website || p.website || "", hours: r.hours || p.hours || "",
-    ...(about.length ? { about, desc: about[0].split(/(?<=[.!?])\s/)[0].slice(0, 220) } : {}),
+    ...(about.length ? { about, desc: firstSent(about[0]) } : {}),
     premium: true, deals: r.deals || "", booking: r.booking_url || "", facebook: r.facebook || "", instagram: r.instagram || "",
     mentions: String(r.mention_in || "").split(/\s*,\s*/).filter(Boolean), checked: BUILD_DATE, logo: "", photos: []
   });
@@ -663,6 +667,7 @@ const CAT_TIPS = {
   pets: ["Call ahead to confirm new patient availability", "Bring your pet's vaccination and medical records to the first visit", "Ask about after-hours and emergency options"],
   realestate: ["Ask which Alpharetta neighborhoods and school zones the agent knows best", "New construction and luxury properties often need a specialist", "Ask for recent comparable sales before pricing or making an offer"]
 };
+const CLOSE_CITIES = new Set(["Milton", "Roswell", "Johns Creek", "Cumming", "Sandy Springs", "Dunwoody", "Duluth", "Suwanee", "Woodstock"]);
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
 for (const p of places) {
   const listUrl = p.cat === "restaurants" ? "/restaurants/" : `/directory/?cat=${p.cat}`;
@@ -673,8 +678,8 @@ for (const p of places) {
   const street = p.address && /^\d/.test(p.address) ? p.address : "";
   const addrParts = street.match(/^(.*),\s*([^,]+),\s*GA\s*(\d{5})$/);
   const isNearby = (p.area || "").includes("nearby");
-  const city = isNearby && p.address ? p.address.split(",").slice(-2, -1)[0].trim() : "Alpharetta";
-  const areaText = AREA_TEXT[p.area] || (isNearby ? (city === "Alpharetta" ? "a short drive from downtown Alpharetta" : `a short drive from Alpharetta in ${city}`) : "in Alpharetta, Georgia");
+  const city = isNearby && p.address ? ((p.address.match(/,\s*([A-Za-z. ]+?),\s*(?:GA|Georgia)\b/) || [])[1] || p.address.split(",").slice(-2, -1)[0]).trim() : "Alpharetta";
+  const areaText = AREA_TEXT[p.area] || (isNearby ? (city === "Alpharetta" ? "a short drive from downtown Alpharetta" : CLOSE_CITIES.has(city) || !p.selfListed ? `a short drive from Alpharetta in ${city}` : `in ${city}, Georgia`) : "in Alpharetta, Georgia");
   const kind = p.cat === "restaurants" ? (p.cuisine ? p.cuisine.toLowerCase() + " " : "") + (/(bar|tavern|saloon|lounge)/i.test(p.type) ? "spot" : "restaurant") : p.type.toLowerCase();
   const tips = (p.tips && p.tips.length ? p.tips : CAT_TIPS[p.cat] || []);
   const faq = [
