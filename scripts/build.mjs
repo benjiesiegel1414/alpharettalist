@@ -674,7 +674,7 @@ for (const p of places) {
   const addrParts = street.match(/^(.*),\s*([^,]+),\s*GA\s*(\d{5})$/);
   const isNearby = (p.area || "").includes("nearby");
   const city = isNearby && p.address ? p.address.split(",").slice(-2, -1)[0].trim() : "Alpharetta";
-  const areaText = AREA_TEXT[p.area] || (isNearby ? `a short drive from Alpharetta in ${city}` : "in Alpharetta, Georgia");
+  const areaText = AREA_TEXT[p.area] || (isNearby ? (city === "Alpharetta" ? "a short drive from downtown Alpharetta" : `a short drive from Alpharetta in ${city}`) : "in Alpharetta, Georgia");
   const kind = p.cat === "restaurants" ? (p.cuisine ? p.cuisine.toLowerCase() + " " : "") + (/(bar|tavern|saloon|lounge)/i.test(p.type) ? "spot" : "restaurant") : p.type.toLowerCase();
   const tips = (p.tips && p.tips.length ? p.tips : CAT_TIPS[p.cat] || []);
   const faq = [
